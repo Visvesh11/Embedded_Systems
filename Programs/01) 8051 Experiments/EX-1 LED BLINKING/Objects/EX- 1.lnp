@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\MAIN.obj" 
+TO ".\Objects\EX- 1" 
+PRINT(".\Listings\EX- 1.m51") RAMSIZE(256) 

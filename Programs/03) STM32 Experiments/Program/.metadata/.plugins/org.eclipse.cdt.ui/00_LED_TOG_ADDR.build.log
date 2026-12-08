@@ -1,0 +1,10 @@
+14:38:36 **** Incremental Build of configuration Debug for project 00_LED_TOG_ADDR ****
+make -j20 all 
+arm-none-eabi-size  00_LED_TOG_ADDR.elf 
+   text	   data	    bss	    dec	    hex	filename
+    820	      8	   1568	   2396	    95c	00_LED_TOG_ADDR.elf
+Finished building: default.size.stdout
+ 
+
+14:38:37 Build Finished. 0 errors, 0 warnings. (took 152ms)
+

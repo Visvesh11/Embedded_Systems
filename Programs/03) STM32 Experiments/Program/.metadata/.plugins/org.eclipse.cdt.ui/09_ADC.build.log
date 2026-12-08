@@ -1,0 +1,10 @@
+18:31:12 **** Incremental Build of configuration Debug for project 09_ADC ****
+make -j20 all 
+arm-none-eabi-size  09_ADC.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4012	     88	   1896	   5996	   176c	09_ADC.elf
+Finished building: default.size.stdout
+ 
+
+18:31:12 Build Finished. 0 errors, 0 warnings. (took 168ms)
+

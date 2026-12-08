@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0" xml:base="https://marketplace.eclipse.org/">
+  <channel>
+    <title>Eclipse Plugins, Bundles and Products - Eclipse Marketplace | Eclipse Foundation - Explore, share, and collaborate on Eclipse Plugins, Tools, and Extensions. Discover new and popular additions to enhance your Eclipse development experience.</title>
+    <link>https://marketplace.eclipse.org/</link>
+    <description/>
+    <language>en</language>
+    
+    <item>
+  <title>Synopsys Code Sight</title>
+  <link>https://marketplace.eclipse.org/content/synopsys-code-sight</link>
+  <description>
+&lt;span&gt;Synopsys Code Sight&lt;/span&gt;
+
+            &lt;div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"&gt;  &lt;p&gt;The Synopsys® Code Sight™ plug-in helps you find and fix security and quality issues in your software while you code. It can quickly identify vulnerabilities in both source code...&lt;/p&gt;
+
+&lt;/div&gt;
+      
+&lt;span&gt;&lt;a title="View user profile." href="https://marketplace.eclipse.org/user/scodesight"&gt;Synopsys Code Sight&lt;/a&gt;&lt;/span&gt;
+
+&lt;span&gt;&lt;time datetime="2019-02-15T16:30:35-05:00" title="Friday, February 15, 2019 - 16:30"&gt;Fri, 02/15/2019 - 16:30&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Fri, 15 Feb 2019 21:30:35 +0000</pubDate>
+    <dc:creator>Synopsys Code Sight</dc:creator>
+    <guid isPermaLink="false">4503269 at https://marketplace.eclipse.org</guid>
+    </item>
+<item>
+  <title>Teamscale Integration for Eclipse</title>
+  <link>https://marketplace.eclipse.org/content/teamscale-integration-eclipse</link>
+  <description>
+&lt;span&gt;Teamscale Integration for Eclipse&lt;/span&gt;
+
+            &lt;div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"&gt;  &lt;p&gt;The Teamscale Integration for Eclipse allows for seamless browsing of quality defects found by the Teamscale software‐quality analysis server. Teamscale analyzes your source code...&lt;/p&gt;
+
+&lt;/div&gt;
+      
+&lt;span&gt;&lt;a title="View user profile." href="https://marketplace.eclipse.org/user/tkinnen"&gt;Thomas Kinnen&lt;/a&gt;&lt;/span&gt;
+
+&lt;span&gt;&lt;time datetime="2015-02-12T10:16:07-05:00" title="Thursday, February 12, 2015 - 10:16"&gt;Thu, 02/12/2015 - 10:16&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Thu, 12 Feb 2015 15:16:07 +0000</pubDate>
+    <dc:creator>Thomas Kinnen</dc:creator>
+    <guid isPermaLink="false">2188950 at https://marketplace.eclipse.org</guid>
+    </item>
+<item>
+  <title>IBM Operational Decision Manager for Developers v9.0.0 - Rule Designer</title>
+  <link>https://marketplace.eclipse.org/content/ibm-operational-decision-manager-developers-v900-rule-designer</link>
+  <description>
+&lt;span&gt;IBM Operational Decision Manager for Developers v9.0.0 - Rule Designer&lt;/span&gt;
+
+            &lt;div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"&gt;  &lt;p&gt;Rule Designer is an Eclipse-based development environment in IBM Operational Decision Manager for Developers. Use it to create rule applications that apply business policies...&lt;/p&gt;
+
+&lt;/div&gt;
+      
+&lt;span&gt;&lt;a title="View user profile." href="https://marketplace.eclipse.org/user/ftrible"&gt;Decision Automation&lt;/a&gt;&lt;/span&gt;
+
+&lt;span&gt;&lt;time datetime="2024-06-24T02:53:37-04:00" title="Monday, June 24, 2024 - 02:53"&gt;Mon, 06/24/2024 - 02:53&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Mon, 24 Jun 2024 06:53:37 +0000</pubDate>
+    <dc:creator>Decision Automation</dc:creator>
+    <guid isPermaLink="false">5982294 at https://marketplace.eclipse.org</guid>
+    </item>
+<item>
+  <title>BinEd Binary/Hex Editor</title>
+  <link>https://marketplace.eclipse.org/content/bined-binaryhex-editor</link>
+  <description>
+&lt;span&gt;BinEd Binary/Hex Editor&lt;/span&gt;
+
+            &lt;div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"&gt;  &lt;p&gt;Binary/hex editor based on BinEd library. Use " Open With/BinEd Binary/Hex Editor" action in project explorer context menu. Use " View as Binary" in Variables window Features...&lt;/p&gt;
+
+&lt;/div&gt;
+      
+&lt;span&gt;&lt;a title="View user profile." href="https://marketplace.eclipse.org/user/mhajda"&gt;Miroslav Hajda&lt;/a&gt;&lt;/span&gt;
+
+&lt;span&gt;&lt;time datetime="2019-08-11T08:44:29-04:00" title="Sunday, August 11, 2019 - 08:44"&gt;Sun, 08/11/2019 - 08:44&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Sun, 11 Aug 2019 12:44:29 +0000</pubDate>
+    <dc:creator>Miroslav Hajda</dc:creator>
+    <guid isPermaLink="false">4756496 at https://marketplace.eclipse.org</guid>
+    </item>
+<item>
+  <title>Quarkus Tools</title>
+  <link>https://marketplace.eclipse.org/content/quarkus-tools</link>
+  <description>
+&lt;span&gt;Quarkus Tools&lt;/span&gt;
+
+            &lt;div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"&gt;  &lt;p&gt;Quarkus Tools provides easy bootstrapping and code assist for Quarkus.&lt;/p&gt;
+
+&lt;/div&gt;
+      
+&lt;span&gt;&lt;a title="View user profile." href="https://marketplace.eclipse.org/user/jtools"&gt;JBoss Tools&lt;/a&gt;&lt;/span&gt;
+
+&lt;span&gt;&lt;time datetime="2020-03-17T06:56:56-04:00" title="Tuesday, March 17, 2020 - 06:56"&gt;Tue, 03/17/2020 - 06:56&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Tue, 17 Mar 2020 10:56:56 +0000</pubDate>
+    <dc:creator>JBoss Tools</dc:creator>
+    <guid isPermaLink="false">5026683 at https://marketplace.eclipse.org</guid>
+    </item>
+<item>
+  <title>JBoss Tools</title>
+  <link>https://marketplace.eclipse.org/content/jboss-tools</link>
+  <description>
+&lt;span&gt;JBoss Tools&lt;/span&gt;
+
+            &lt;div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"&gt;  &lt;p&gt;JBoss Tools is an umbrella project for a set of Eclipse plugins that includes support for JBoss and related technologies, such as Hibernate, JBoss AS / WildFly, CDI, OpenShift...&lt;/p&gt;
+
+&lt;/div&gt;
+      
+&lt;span&gt;&lt;a title="View user profile." href="https://marketplace.eclipse.org/user/jtools"&gt;JBoss Tools&lt;/a&gt;&lt;/span&gt;
+
+&lt;span&gt;&lt;time datetime="2014-04-11T18:37:55-04:00" title="Friday, April 11, 2014 - 18:37"&gt;Fri, 04/11/2014 - 18:37&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Fri, 11 Apr 2014 22:37:55 +0000</pubDate>
+    <dc:creator>JBoss Tools</dc:creator>
+    <guid isPermaLink="false">1617241 at https://marketplace.eclipse.org</guid>
+    </item>
+<item>
+  <title>Copilot4Eclipse</title>
+  <link>https://marketplace.eclipse.org/content/copilot4eclipse</link>
+  <description>
+&lt;span&gt;Copilot4Eclipse&lt;/span&gt;
+
+            &lt;div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"&gt;  &lt;p&gt;Copilot4Eclipse (Copilot for Eclipse) is a free plugin that seamlessly integrates the GitHub Copilot AI developer tools into your Eclipse IDE to create a powerful AI-assisted...&lt;/p&gt;
+
+&lt;/div&gt;
+      
+&lt;span&gt;&lt;a title="View user profile." href="https://marketplace.eclipse.org/user/bfernandestdp"&gt;Brian Fernandes&lt;/a&gt;&lt;/span&gt;
+
+&lt;span&gt;&lt;time datetime="2023-11-21T09:35:31-05:00" title="Tuesday, November 21, 2023 - 09:35"&gt;Tue, 11/21/2023 - 09:35&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Tue, 21 Nov 2023 14:35:31 +0000</pubDate>
+    <dc:creator>Brian Fernandes</dc:creator>
+    <guid isPermaLink="false">5725920 at https://marketplace.eclipse.org</guid>
+    </item>
+<item>
+  <title>Copilot Metrics Eclipse</title>
+  <link>https://marketplace.eclipse.org/content/copilot-metrics-eclipse</link>
+  <description>
+&lt;span&gt;Copilot Metrics Eclipse&lt;/span&gt;
+
+            &lt;div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"&gt;  &lt;p&gt;CopilotMetricsEclipse is an internal plugin developed by NTTData designed to monitor the usage of GitHub Copilot by the company's developers. This plugin serves internal monitoring...&lt;/p&gt;
+
+&lt;/div&gt;
+      
+&lt;span&gt;&lt;a title="View user profile." href="https://marketplace.eclipse.org/user/cferrara98"&gt;Carmine Ferrara&lt;/a&gt;&lt;/span&gt;
+
+&lt;span&gt;&lt;time datetime="2024-06-21T10:04:05-04:00" title="Friday, June 21, 2024 - 10:04"&gt;Fri, 06/21/2024 - 10:04&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Fri, 21 Jun 2024 14:04:05 +0000</pubDate>
+    <dc:creator>Carmine Ferrara</dc:creator>
+    <guid isPermaLink="false">5976534 at https://marketplace.eclipse.org</guid>
+    </item>
+<item>
+  <title>DBeaver</title>
+  <link>https://marketplace.eclipse.org/content/dbeaver</link>
+  <description>
+&lt;span&gt;DBeaver&lt;/span&gt;
+
+            &lt;div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"&gt;  &lt;p&gt;DBeaver is free universal SQL client/database tool for developers and database administrators. It can work with any database server which has JDBC or ODBC driver. It supports...&lt;/p&gt;
+
+&lt;/div&gt;
+      
+&lt;span&gt;&lt;a title="View user profile." href="https://marketplace.eclipse.org/user/sriderdp1"&gt;Serge Rider&lt;/a&gt;&lt;/span&gt;
+
+&lt;span&gt;&lt;time datetime="2012-11-04T11:30:36-05:00" title="Sunday, November 4, 2012 - 11:30"&gt;Sun, 11/04/2012 - 11:30&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Sun, 04 Nov 2012 16:30:36 +0000</pubDate>
+    <dc:creator>Serge Rider</dc:creator>
+    <guid isPermaLink="false">507775 at https://marketplace.eclipse.org</guid>
+    </item>
+<item>
+  <title>Groovy Development Tools</title>
+  <link>https://marketplace.eclipse.org/content/groovy-development-tools</link>
+  <description>
+&lt;span&gt;Groovy Development Tools&lt;/span&gt;
+
+            &lt;div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"&gt;  &lt;p&gt;The Groovy Development Tools (GDT) provides Eclipse and Maven (m2e) support for the Apache Groovy programming language. GDT adds full-featured IDE support including editors...&lt;/p&gt;
+
+&lt;/div&gt;
+      
+&lt;span&gt;&lt;a title="View user profile." href="https://marketplace.eclipse.org/user/aclement"&gt;Andrew Clement&lt;/a&gt;&lt;/span&gt;
+
+&lt;span&gt;&lt;time datetime="2012-07-04T13:05:41-04:00" title="Wednesday, July 4, 2012 - 13:05"&gt;Wed, 07/04/2012 - 13:05&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Wed, 04 Jul 2012 17:05:41 +0000</pubDate>
+    <dc:creator>Andrew Clement</dc:creator>
+    <guid isPermaLink="false">321859 at https://marketplace.eclipse.org</guid>
+    </item>
+
+  </channel>
+</rss>

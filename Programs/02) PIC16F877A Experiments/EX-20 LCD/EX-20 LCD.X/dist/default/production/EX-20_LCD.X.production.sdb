@@ -1,0 +1,69 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F877A ]
+[d frameptr 0 ]
+"13 D:\Pumo\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-20 LCD\EX-20 LCD.X/LCD16X2.h
+[v _cmd cmd `(v  1 e 1 0 ]
+"18
+[v _dat dat `(v  1 e 1 0 ]
+"23
+[v _lcd_init lcd_init `(v  1 e 1 0 ]
+"33
+[v _show show `(v  1 e 1 0 ]
+"10 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"13 D:\Pumo\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-20 LCD\EX-20 LCD.X\newmain.c
+[v _main main `(i  1 e 2 0 ]
+"216 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h
+[v _PORTB PORTB `VEuc  1 e 1 @6 ]
+"1375
+[v _TRISB TRISB `VEuc  1 e 1 @134 ]
+"1499
+[v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"2768
+[v _RD5 RD5 `VEb  1 e 0 @69 ]
+"2771
+[v _RD6 RD6 `VEb  1 e 0 @70 ]
+"2774
+[v _RD7 RD7 `VEb  1 e 0 @71 ]
+"13 D:\Pumo\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-20 LCD\EX-20 LCD.X\newmain.c
+[v _main main `(i  1 e 2 0 ]
+{
+"26
+} 0
+"33 D:\Pumo\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-20 LCD\EX-20 LCD.X/LCD16X2.h
+[v _show show `(v  1 e 1 0 ]
+{
+[v show@s s `*.24uc  1 p 1 4 ]
+"36
+} 0
+"18
+[v _dat dat `(v  1 e 1 0 ]
+{
+[v dat@b b `uc  1 p 1 wreg ]
+[v dat@b b `uc  1 p 1 wreg ]
+"20
+[v dat@b b `uc  1 p 1 3 ]
+"21
+} 1
+"23
+[v _lcd_init lcd_init `(v  1 e 1 0 ]
+{
+"31
+} 0
+"13
+[v _cmd cmd `(v  1 e 1 0 ]
+{
+[v cmd@a a `uc  1 p 1 wreg ]
+[v cmd@a a `uc  1 p 1 wreg ]
+"15
+[v cmd@a a `uc  1 p 1 3 ]
+"16
+} 1

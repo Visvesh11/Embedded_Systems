@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\MAIN.obj" 
+TO ".\Objects\EX-13 STEPPER MOTOR" 
+PRINT(".\Listings\EX-13 STEPPER MOTOR.m51") RAMSIZE(256) 

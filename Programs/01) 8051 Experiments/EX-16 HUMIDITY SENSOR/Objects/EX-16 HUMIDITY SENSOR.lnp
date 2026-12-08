@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\MAIN.obj" 
+TO ".\Objects\EX-16 HUMIDITY SENSOR" 
+PRINT(".\Listings\EX-16 HUMIDITY SENSOR.m51") RAMSIZE(256) 

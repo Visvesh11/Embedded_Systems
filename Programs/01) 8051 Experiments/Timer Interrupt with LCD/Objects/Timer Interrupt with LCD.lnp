@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\MAIN.obj" 
+TO ".\Objects\Timer Interrupt with LCD" 
+PRINT(".\Listings\Timer Interrupt with LCD.m51") RAMSIZE(256) 

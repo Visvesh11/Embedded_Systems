@@ -1,0 +1,79 @@
+C51 COMPILER V9.60.0.0   MAIN                                                              06/29/2024 18:30:34 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\MAIN.obj
+COMPILER INVOKED BY: C:\Users\wwwvi\AppData\Local\Keil_v5\C51\BIN\C51.EXE MAIN.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEX
+                    -TEND PRINT(.\Listings\MAIN.lst) TABS(2) OBJECT(.\Objects\MAIN.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          #include <stdio.h>
+   3          #include <LCD16X2.h>
+   4          
+   5          void timer0_interrupt();
+   6          
+   7          int ms=0,sec=0,min=0,hr=0;
+   8          char result[50];
+   9          
+  10          void timer0_isr() interrupt 1
+  11          {
+  12   1        TH0=0xFC; 
+  13   1        TL0=0X66;
+  14   1        ms++;
+  15   1        if(ms>9)
+  16   1        {
+  17   2          sec++; ms=0;
+  18   2          if(sec>59)
+  19   2          {
+  20   3            min++; sec=ms=0;
+  21   3            if(min>59)
+  22   3            {
+  23   4              hr++; min=sec=ms=0;
+  24   4              if(hr>11)
+  25   4              {
+  26   5                hr=min=sec=ms=0;
+  27   5              }
+  28   4            }
+  29   3          }
+  30   2        }
+  31   1        send_cmd(0xc0);
+  32   1        sprintf(result,"%02u: %02u: %02u: %2u0", hr, min, sec, ms);
+  33   1        show_dat(result);
+  34   1        TF0=0;
+  35   1      }
+  36          
+  37          int main ()
+  38            {
+  39   1          IE=0X82; // 1000 0010
+  40   1          lcd_init();
+  41   1          send_cmd(0X80);
+  42   1          show_dat("Time ");
+  43   1          timer0_interrupt();
+  44   1          while(1);
+  45   1        }
+  46          
+  47          void timer0_interrupt()
+  48            {
+  49   1          TMOD=0X01; // 0000 0001
+  50   1          TH0=0xFC; 
+  51   1          TL0=0X66;
+  52   1          TR0=1;
+  53   1        }
+
+C51 COMPILER V9.60.0.0   MAIN                                                              06/29/2024 18:30:34 PAGE 2   
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    416    ----
+   CONSTANT SIZE    =     29    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     58       3
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

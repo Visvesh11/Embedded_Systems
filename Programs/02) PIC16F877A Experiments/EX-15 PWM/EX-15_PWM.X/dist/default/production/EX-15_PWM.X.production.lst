@@ -1,0 +1,756 @@
+
+
+Microchip MPLAB XC8 Assembler V2.46 build 20240104201356 
+                                                                                               Mon Apr 08 13:00:33 2024
+
+Microchip MPLAB XC8 C Compiler v2.46 (Free license) build 20240104201356 Og1 
+     1                           	processor	16F877A
+     2                           	pagewidth 120
+     3                           	opt	flic
+     4                           	psect	cinit,global,class=CODE,merge=1,delta=2
+     5                           	psect	bssCOMMON,global,class=COMMON,space=1,delta=1,noexec
+     6                           	psect	cstackCOMMON,global,class=COMMON,space=1,delta=1,noexec
+     7                           	psect	maintext,global,class=CODE,split=1,delta=2
+     8                           	psect	text1,local,class=CODE,merge=1,delta=2
+     9                           	psect	text2,local,class=CODE,merge=1,delta=2
+    10                           	psect	text3,local,class=CODE,merge=1,delta=2
+    11                           	psect	idloc,global,abs,ovrld,class=IDLOC,space=5,delta=2,noexec
+    12                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=2,noexec
+    13                           	dabs	1,0x7E,2
+    14     0000                     
+    15                           ; Generated 05/01/2024 GMT
+    16                           ; 
+    17                           ; Copyright © 2024, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    18                           ; All rights reserved.
+    19                           ; 
+    20                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    21                           ; 
+    22                           ; Redistribution and use in source and binary forms, with or without modification, are
+    23                           ; permitted provided that the following conditions are met:
+    24                           ; 
+    25                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    26                           ;        conditions and the following disclaimer.
+    27                           ; 
+    28                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    29                           ;        of conditions and the following disclaimer in the documentation and/or other
+    30                           ;        materials provided with the distribution. Publication is not required when
+    31                           ;        this file is used in an embedded application.
+    32                           ; 
+    33                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    34                           ;        software without specific prior written permission.
+    35                           ; 
+    36                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    37                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    38                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    39                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    40                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    41                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    42                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    43                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    44                           ; 
+    45                           ; 
+    46                           ; Code-generator required, PIC16F877A Definitions
+    47                           ; 
+    48                           ; SFR Addresses
+    49     0000                     	;# 
+    50     0001                     	;# 
+    51     0002                     	;# 
+    52     0003                     	;# 
+    53     0004                     	;# 
+    54     0005                     	;# 
+    55     0006                     	;# 
+    56     0007                     	;# 
+    57     0008                     	;# 
+    58     0009                     	;# 
+    59     000A                     	;# 
+    60     000B                     	;# 
+    61     000C                     	;# 
+    62     000D                     	;# 
+    63     000E                     	;# 
+    64     000E                     	;# 
+    65     000F                     	;# 
+    66     0010                     	;# 
+    67     0011                     	;# 
+    68     0012                     	;# 
+    69     0013                     	;# 
+    70     0014                     	;# 
+    71     0015                     	;# 
+    72     0015                     	;# 
+    73     0016                     	;# 
+    74     0017                     	;# 
+    75     0018                     	;# 
+    76     0019                     	;# 
+    77     001A                     	;# 
+    78     001B                     	;# 
+    79     001B                     	;# 
+    80     001C                     	;# 
+    81     001D                     	;# 
+    82     001E                     	;# 
+    83     001F                     	;# 
+    84     0081                     	;# 
+    85     0085                     	;# 
+    86     0086                     	;# 
+    87     0087                     	;# 
+    88     0088                     	;# 
+    89     0089                     	;# 
+    90     008C                     	;# 
+    91     008D                     	;# 
+    92     008E                     	;# 
+    93     0091                     	;# 
+    94     0092                     	;# 
+    95     0093                     	;# 
+    96     0094                     	;# 
+    97     0098                     	;# 
+    98     0099                     	;# 
+    99     009C                     	;# 
+   100     009D                     	;# 
+   101     009E                     	;# 
+   102     009F                     	;# 
+   103     010C                     	;# 
+   104     010D                     	;# 
+   105     010E                     	;# 
+   106     010F                     	;# 
+   107     018C                     	;# 
+   108     018D                     	;# 
+   109     0000                     	;# 
+   110     0001                     	;# 
+   111     0002                     	;# 
+   112     0003                     	;# 
+   113     0004                     	;# 
+   114     0005                     	;# 
+   115     0006                     	;# 
+   116     0007                     	;# 
+   117     0008                     	;# 
+   118     0009                     	;# 
+   119     000A                     	;# 
+   120     000B                     	;# 
+   121     000C                     	;# 
+   122     000D                     	;# 
+   123     000E                     	;# 
+   124     000E                     	;# 
+   125     000F                     	;# 
+   126     0010                     	;# 
+   127     0011                     	;# 
+   128     0012                     	;# 
+   129     0013                     	;# 
+   130     0014                     	;# 
+   131     0015                     	;# 
+   132     0015                     	;# 
+   133     0016                     	;# 
+   134     0017                     	;# 
+   135     0018                     	;# 
+   136     0019                     	;# 
+   137     001A                     	;# 
+   138     001B                     	;# 
+   139     001B                     	;# 
+   140     001C                     	;# 
+   141     001D                     	;# 
+   142     001E                     	;# 
+   143     001F                     	;# 
+   144     0081                     	;# 
+   145     0085                     	;# 
+   146     0086                     	;# 
+   147     0087                     	;# 
+   148     0088                     	;# 
+   149     0089                     	;# 
+   150     008C                     	;# 
+   151     008D                     	;# 
+   152     008E                     	;# 
+   153     0091                     	;# 
+   154     0092                     	;# 
+   155     0093                     	;# 
+   156     0094                     	;# 
+   157     0098                     	;# 
+   158     0099                     	;# 
+   159     009C                     	;# 
+   160     009D                     	;# 
+   161     009E                     	;# 
+   162     009F                     	;# 
+   163     010C                     	;# 
+   164     010D                     	;# 
+   165     010E                     	;# 
+   166     010F                     	;# 
+   167     018C                     	;# 
+   168     018D                     	;# 
+   169     0015                     _CCPR1L	set	21
+   170     0012                     _T2CON	set	18
+   171     0011                     _TMR2	set	17
+   172     0017                     _CCP1CON	set	23
+   173     0092                     _PR2	set	146
+   174     0087                     _TRISC	set	135
+   175                           
+   176                           	psect	cinit
+   177     07FA                     start_initialization:	
+   178                           ; #config settings
+   179                           
+   180     07FA                     __initialization:
+   181                           
+   182                           ; Clear objects allocated to COMMON
+   183     07FA  01F6               	clrf	__pbssCOMMON& (0+127)
+   184     07FB  01F7               	clrf	(__pbssCOMMON+1)& (0+127)
+   185     07FC                     end_of_initialization:	
+   186                           ;End of C runtime variable initialization code
+   187                           
+   188     07FC                     __end_of__initialization:
+   189     07FC  0183               	clrf	3
+   190     07FD  120A  118A  2FCA   	ljmp	_main	;jump to C main() function
+   191                           
+   192                           	psect	bssCOMMON
+   193     0076                     __pbssCOMMON:
+   194     0076                     _dutycycle:
+   195     0076                     	ds	2
+   196                           
+   197                           	psect	cstackCOMMON
+   198     0070                     __pcstackCOMMON:
+   199     0070                     ?_PWM_INIT:
+   200     0070                     ??_PWM_INIT:	
+   201                           ; 1 bytes @ 0x0
+   202                           
+   203     0070                     ?_PWM_INC:	
+   204                           ; 1 bytes @ 0x0
+   205                           
+   206     0070                     ??_PWM_INC:	
+   207                           ; 1 bytes @ 0x0
+   208                           
+   209     0070                     ?_PWM_DEC:	
+   210                           ; 1 bytes @ 0x0
+   211                           
+   212     0070                     ??_PWM_DEC:	
+   213                           ; 1 bytes @ 0x0
+   214                           
+   215     0070                     ?_main:	
+   216                           ; 1 bytes @ 0x0
+   217                           
+   218                           
+   219                           ; 2 bytes @ 0x0
+   220     0070                     	ds	3
+   221     0073                     ??_main:
+   222                           
+   223                           ; 1 bytes @ 0x3
+   224     0073                     	ds	3
+   225                           
+   226                           	psect	maintext
+   227     07CA                     __pmaintext:	
+   228 ;;
+   229 ;;Main: autosize = 0, tempsize = 3, incstack = 0, save=0
+   230 ;;
+   231 ;; *************** function _main *****************
+   232 ;; Defined at:
+   233 ;;		line 18 in file "ex-15.c"
+   234 ;; Parameters:    Size  Location     Type
+   235 ;;		None
+   236 ;; Auto vars:     Size  Location     Type
+   237 ;;		None
+   238 ;; Return value:  Size  Location     Type
+   239 ;;                  2   26[None  ] int 
+   240 ;; Registers used:
+   241 ;;		wreg, status,2, status,0, pclath, cstack
+   242 ;; Tracked objects:
+   243 ;;		On entry : B00/0
+   244 ;;		On exit  : 0/0
+   245 ;;		Unchanged: 0/0
+   246 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   247 ;;      Params:         0       0       0       0       0
+   248 ;;      Locals:         0       0       0       0       0
+   249 ;;      Temps:          3       0       0       0       0
+   250 ;;      Totals:         3       0       0       0       0
+   251 ;;Total ram usage:        3 bytes
+   252 ;; Hardware stack levels required when called: 1
+   253 ;; This function calls:
+   254 ;;		_PWM_DEC
+   255 ;;		_PWM_INC
+   256 ;;		_PWM_INIT
+   257 ;; This function is called by:
+   258 ;;		Startup code after reset
+   259 ;; This function uses a non-reentrant model
+   260 ;;
+   261                           
+   262     07CA                     _main:	
+   263                           ;psect for function _main
+   264                           
+   265     07CA                     l653:	
+   266                           ;incstack = 0
+   267                           ; Regs used in _main: [wreg+status,2+status,0+pclath+cstack]
+   268                           
+   269                           
+   270                           ;ex-15.c: 20: TRISC=0;
+   271     07CA  1683               	bsf	3,5	;RP0=1, select bank1
+   272     07CB  1303               	bcf	3,6	;RP1=0, select bank1
+   273     07CC  0187               	clrf	7	;volatile
+   274     07CD                     l655:
+   275                           
+   276                           ;ex-15.c: 21: PWM_INIT();
+   277     07CD  120A  118A  276E  120A  118A  	fcall	_PWM_INIT
+   278     07D2                     l657:
+   279                           
+   280                           ;ex-15.c: 23: {;ex-15.c: 24: PWM_INC();
+   281     07D2  120A  118A  27A2  120A  118A  	fcall	_PWM_INC
+   282     07D7                     l659:
+   283                           
+   284                           ;ex-15.c: 25: _delay((unsigned long)((1000)*(20000000/4000.0)));
+   285     07D7  301A               	movlw	26
+   286     07D8  00F5               	movwf	??_main+2
+   287     07D9  305E               	movlw	94
+   288     07DA  00F4               	movwf	??_main+1
+   289     07DB  306E               	movlw	110
+   290     07DC  00F3               	movwf	??_main
+   291     07DD                     u37:
+   292     07DD  0BF3               	decfsz	??_main,f
+   293     07DE  2FDD               	goto	u37
+   294     07DF  0BF4               	decfsz	??_main+1,f
+   295     07E0  2FDD               	goto	u37
+   296     07E1  0BF5               	decfsz	??_main+2,f
+   297     07E2  2FDD               	goto	u37
+   298     07E3  0000               	nop
+   299     07E4                     l661:
+   300                           
+   301                           ;ex-15.c: 26: PWM_DEC();
+   302     07E4  120A  118A  277C  120A  118A  	fcall	_PWM_DEC
+   303     07E9                     l663:
+   304                           
+   305                           ;ex-15.c: 27: _delay((unsigned long)((1000)*(20000000/4000.0)));
+   306     07E9  301A               	movlw	26
+   307     07EA  00F5               	movwf	??_main+2
+   308     07EB  305E               	movlw	94
+   309     07EC  00F4               	movwf	??_main+1
+   310     07ED  306E               	movlw	110
+   311     07EE  00F3               	movwf	??_main
+   312     07EF                     u47:
+   313     07EF  0BF3               	decfsz	??_main,f
+   314     07F0  2FEF               	goto	u47
+   315     07F1  0BF4               	decfsz	??_main+1,f
+   316     07F2  2FEF               	goto	u47
+   317     07F3  0BF5               	decfsz	??_main+2,f
+   318     07F4  2FEF               	goto	u47
+   319     07F5  0000               	nop
+   320     07F6  2FD2               	goto	l657
+   321     07F7  120A  118A  2800   	ljmp	start
+   322     07FA                     __end_of_main:
+   323                           
+   324                           	psect	text1
+   325     076E                     __ptext1:	
+   326 ;; *************** function _PWM_INIT *****************
+   327 ;; Defined at:
+   328 ;;		line 31 in file "ex-15.c"
+   329 ;; Parameters:    Size  Location     Type
+   330 ;;		None
+   331 ;; Auto vars:     Size  Location     Type
+   332 ;;		None
+   333 ;; Return value:  Size  Location     Type
+   334 ;;                  1    wreg      void 
+   335 ;; Registers used:
+   336 ;;		wreg, status,2
+   337 ;; Tracked objects:
+   338 ;;		On entry : 0/0
+   339 ;;		On exit  : 0/0
+   340 ;;		Unchanged: 0/0
+   341 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   342 ;;      Params:         0       0       0       0       0
+   343 ;;      Locals:         0       0       0       0       0
+   344 ;;      Temps:          0       0       0       0       0
+   345 ;;      Totals:         0       0       0       0       0
+   346 ;;Total ram usage:        0 bytes
+   347 ;; Hardware stack levels used: 1
+   348 ;; This function calls:
+   349 ;;		Nothing
+   350 ;; This function is called by:
+   351 ;;		_main
+   352 ;; This function uses a non-reentrant model
+   353 ;;
+   354                           
+   355     076E                     _PWM_INIT:	
+   356                           ;psect for function _PWM_INIT
+   357                           
+   358     076E                     l637:	
+   359                           ;incstack = 0
+   360                           ; Regs used in _PWM_INIT: [wreg+status,2]
+   361                           
+   362                           
+   363                           ;ex-15.c: 33: CCP1CON = 0X0F;
+   364     076E  300F               	movlw	15
+   365     076F  1283               	bcf	3,5	;RP0=0, select bank0
+   366     0770  1303               	bcf	3,6	;RP1=0, select bank0
+   367     0771  0097               	movwf	23	;volatile
+   368                           
+   369                           ;ex-15.c: 34: PR2 = 160;
+   370     0772  30A0               	movlw	160
+   371     0773  1683               	bsf	3,5	;RP0=1, select bank1
+   372     0774  1303               	bcf	3,6	;RP1=0, select bank1
+   373     0775  0092               	movwf	18	;volatile
+   374     0776                     l639:
+   375                           
+   376                           ;ex-15.c: 35: TMR2 = 0;
+   377     0776  1283               	bcf	3,5	;RP0=0, select bank0
+   378     0777  1303               	bcf	3,6	;RP1=0, select bank0
+   379     0778  0191               	clrf	17	;volatile
+   380     0779                     l641:
+   381                           
+   382                           ;ex-15.c: 36: T2CON = 0X07;
+   383     0779  3007               	movlw	7
+   384     077A  0092               	movwf	18	;volatile
+   385     077B                     l33:
+   386     077B  0008               	return
+   387     077C                     __end_of_PWM_INIT:
+   388                           
+   389                           	psect	text2
+   390     07A2                     __ptext2:	
+   391 ;; *************** function _PWM_INC *****************
+   392 ;; Defined at:
+   393 ;;		line 39 in file "ex-15.c"
+   394 ;; Parameters:    Size  Location     Type
+   395 ;;		None
+   396 ;; Auto vars:     Size  Location     Type
+   397 ;;		None
+   398 ;; Return value:  Size  Location     Type
+   399 ;;                  1    wreg      void 
+   400 ;; Registers used:
+   401 ;;		wreg, status,2
+   402 ;; Tracked objects:
+   403 ;;		On entry : 0/0
+   404 ;;		On exit  : 0/0
+   405 ;;		Unchanged: 0/0
+   406 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   407 ;;      Params:         0       0       0       0       0
+   408 ;;      Locals:         0       0       0       0       0
+   409 ;;      Temps:          3       0       0       0       0
+   410 ;;      Totals:         3       0       0       0       0
+   411 ;;Total ram usage:        3 bytes
+   412 ;; Hardware stack levels used: 1
+   413 ;; This function calls:
+   414 ;;		Nothing
+   415 ;; This function is called by:
+   416 ;;		_main
+   417 ;; This function uses a non-reentrant model
+   418 ;;
+   419                           
+   420     07A2                     _PWM_INC:	
+   421                           ;psect for function _PWM_INC
+   422                           
+   423     07A2                     l643:	
+   424                           ;incstack = 0
+   425                           ; Regs used in _PWM_INC: [wreg+status,2]
+   426                           
+   427                           
+   428                           ;ex-15.c: 41: for(dutycycle = 0; dutycycle <= PR2; dutycycle+=16)
+   429     07A2  01F6               	clrf	_dutycycle
+   430     07A3  01F7               	clrf	_dutycycle+1
+   431     07A4  2FBC               	goto	l36
+   432     07A5                     l645:
+   433                           
+   434                           ;ex-15.c: 42: {;ex-15.c: 43: CCPR1L = dutycycle;
+   435     07A5  0876               	movf	_dutycycle,w
+   436     07A6  1283               	bcf	3,5	;RP0=0, select bank0
+   437     07A7  1303               	bcf	3,6	;RP1=0, select bank0
+   438     07A8  0095               	movwf	21	;volatile
+   439                           
+   440                           ;ex-15.c: 44: _delay((unsigned long)((100)*(20000000/4000.0)));
+   441     07A9  3003               	movlw	3
+   442     07AA  00F2               	movwf	??_PWM_INC+2
+   443     07AB  308A               	movlw	138
+   444     07AC  00F1               	movwf	??_PWM_INC+1
+   445     07AD  3055               	movlw	85
+   446     07AE  00F0               	movwf	??_PWM_INC
+   447     07AF                     u57:
+   448     07AF  0BF0               	decfsz	??_PWM_INC,f
+   449     07B0  2FAF               	goto	u57
+   450     07B1  0BF1               	decfsz	??_PWM_INC+1,f
+   451     07B2  2FAF               	goto	u57
+   452     07B3  0BF2               	decfsz	??_PWM_INC+2,f
+   453     07B4  2FAF               	goto	u57
+   454     07B5  2FB6               	nop2
+   455     07B6  3010               	movlw	16
+   456     07B7  07F6               	addwf	_dutycycle,f
+   457     07B8  1803               	skipnc
+   458     07B9  0AF7               	incf	_dutycycle+1,f
+   459     07BA  3000               	movlw	0
+   460     07BB  07F7               	addwf	_dutycycle+1,f
+   461     07BC                     l36:
+   462     07BC  0877               	movf	_dutycycle+1,w
+   463     07BD  3A80               	xorlw	128
+   464     07BE  3C80               	sublw	128
+   465     07BF  1D03               	skipz
+   466     07C0  2FC5               	goto	u15
+   467     07C1  0876               	movf	_dutycycle,w
+   468     07C2  1683               	bsf	3,5	;RP0=1, select bank1
+   469     07C3  1303               	bcf	3,6	;RP1=0, select bank1
+   470     07C4  0212               	subwf	18,w	;volatile
+   471     07C5                     u15:
+   472     07C5  1803               	skipnc
+   473     07C6  2FC8               	goto	u11
+   474     07C7  2FC9               	goto	u10
+   475     07C8                     u11:
+   476     07C8  2FA5               	goto	l645
+   477     07C9                     u10:
+   478     07C9                     l39:
+   479     07C9  0008               	return
+   480     07CA                     __end_of_PWM_INC:
+   481                           
+   482                           	psect	text3
+   483     077C                     __ptext3:	
+   484 ;; *************** function _PWM_DEC *****************
+   485 ;; Defined at:
+   486 ;;		line 48 in file "ex-15.c"
+   487 ;; Parameters:    Size  Location     Type
+   488 ;;		None
+   489 ;; Auto vars:     Size  Location     Type
+   490 ;;		None
+   491 ;; Return value:  Size  Location     Type
+   492 ;;                  1    wreg      void 
+   493 ;; Registers used:
+   494 ;;		wreg
+   495 ;; Tracked objects:
+   496 ;;		On entry : 0/0
+   497 ;;		On exit  : 0/0
+   498 ;;		Unchanged: 0/0
+   499 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   500 ;;      Params:         0       0       0       0       0
+   501 ;;      Locals:         0       0       0       0       0
+   502 ;;      Temps:          3       0       0       0       0
+   503 ;;      Totals:         3       0       0       0       0
+   504 ;;Total ram usage:        3 bytes
+   505 ;; Hardware stack levels used: 1
+   506 ;; This function calls:
+   507 ;;		Nothing
+   508 ;; This function is called by:
+   509 ;;		_main
+   510 ;; This function uses a non-reentrant model
+   511 ;;
+   512                           
+   513     077C                     _PWM_DEC:	
+   514                           ;psect for function _PWM_DEC
+   515                           
+   516     077C                     l647:	
+   517                           ;incstack = 0
+   518                           ; Regs used in _PWM_DEC: [wreg]
+   519                           
+   520                           
+   521                           ;ex-15.c: 50: for(dutycycle = PR2; dutycycle >= 0; dutycycle-=16 )
+   522     077C  1683               	bsf	3,5	;RP0=1, select bank1
+   523     077D  1303               	bcf	3,6	;RP1=0, select bank1
+   524     077E  0812               	movf	18,w	;volatile
+   525     077F  00F0               	movwf	??_PWM_DEC
+   526     0780  01F1               	clrf	??_PWM_DEC+1
+   527     0781  0870               	movf	??_PWM_DEC,w
+   528     0782  00F6               	movwf	_dutycycle
+   529     0783  0871               	movf	??_PWM_DEC+1,w
+   530     0784  00F7               	movwf	_dutycycle+1
+   531     0785  2F9D               	goto	l651
+   532     0786                     l649:
+   533                           
+   534                           ;ex-15.c: 51: {;ex-15.c: 52: CCPR1L = dutycycle;
+   535     0786  0876               	movf	_dutycycle,w
+   536     0787  1283               	bcf	3,5	;RP0=0, select bank0
+   537     0788  1303               	bcf	3,6	;RP1=0, select bank0
+   538     0789  0095               	movwf	21	;volatile
+   539                           
+   540                           ;ex-15.c: 53: _delay((unsigned long)((100)*(20000000/4000.0)));
+   541     078A  3003               	movlw	3
+   542     078B  00F2               	movwf	??_PWM_DEC+2
+   543     078C  308A               	movlw	138
+   544     078D  00F1               	movwf	??_PWM_DEC+1
+   545     078E  3055               	movlw	85
+   546     078F  00F0               	movwf	??_PWM_DEC
+   547     0790                     u67:
+   548     0790  0BF0               	decfsz	??_PWM_DEC,f
+   549     0791  2F90               	goto	u67
+   550     0792  0BF1               	decfsz	??_PWM_DEC+1,f
+   551     0793  2F90               	goto	u67
+   552     0794  0BF2               	decfsz	??_PWM_DEC+2,f
+   553     0795  2F90               	goto	u67
+   554     0796  2F97               	nop2
+   555     0797  30F0               	movlw	240
+   556     0798  07F6               	addwf	_dutycycle,f
+   557     0799  1803               	skipnc
+   558     079A  0AF7               	incf	_dutycycle+1,f
+   559     079B  30FF               	movlw	255
+   560     079C  07F7               	addwf	_dutycycle+1,f
+   561     079D                     l651:
+   562     079D  1FF7               	btfss	_dutycycle+1,7
+   563     079E  2FA0               	goto	u21
+   564     079F  2FA1               	goto	u20
+   565     07A0                     u21:
+   566     07A0  2F86               	goto	l649
+   567     07A1                     u20:
+   568     07A1                     l45:
+   569     07A1  0008               	return
+   570     07A2                     __end_of_PWM_DEC:
+   571     007E                     btemp	set	126	;btemp
+   572     007E                     wtemp0	set	126
+   573                           
+   574                           	psect	idloc
+   575                           
+   576                           ;Config register IDLOC0 @ 0x2000
+   577                           ;	unspecified, using default values
+   578     2000                     	org	8192
+   579     2000  3FFF               	dw	16383
+   580                           
+   581                           ;Config register IDLOC1 @ 0x2001
+   582                           ;	unspecified, using default values
+   583     2001                     	org	8193
+   584     2001  3FFF               	dw	16383
+   585                           
+   586                           ;Config register IDLOC2 @ 0x2002
+   587                           ;	unspecified, using default values
+   588     2002                     	org	8194
+   589     2002  3FFF               	dw	16383
+   590                           
+   591                           ;Config register IDLOC3 @ 0x2003
+   592                           ;	unspecified, using default values
+   593     2003                     	org	8195
+   594     2003  3FFF               	dw	16383
+   595                           
+   596                           	psect	config
+   597                           
+   598                           ;Config register CONFIG @ 0x2007
+   599                           ;	Oscillator Selection bits
+   600                           ;	FOSC = HS, HS oscillator
+   601                           ;	Watchdog Timer Enable bit
+   602                           ;	WDTE = OFF, WDT disabled
+   603                           ;	Power-up Timer Enable bit
+   604                           ;	PWRTE = OFF, PWRT disabled
+   605                           ;	Brown-out Reset Enable bit
+   606                           ;	BOREN = OFF, BOR disabled
+   607                           ;	Low-Voltage (Single-Supply) In-Circuit Serial Programming Enable bit
+   608                           ;	LVP = OFF, RB3 is digital I/O, HV on MCLR must be used for programming
+   609                           ;	Data EEPROM Memory Code Protection bit
+   610                           ;	CPD = OFF, Data EEPROM code protection off
+   611                           ;	Flash Program Memory Write Enable bits
+   612                           ;	WRT = OFF, Write protection off; all program memory may be written to by EECON control
+   613                           ;	In-Circuit Debugger Mode bit
+   614                           ;	DEBUG = 0x1, unprogrammed default
+   615                           ;	Flash Program Memory Code Protection bit
+   616                           ;	CP = OFF, Code protection off
+   617     2007                     	org	8199
+   618     2007  3F3A               	dw	16186
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        0
+    BSS         2
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMMON           14      6       8
+    BANK0            80      0       0
+    BANK1            80      0       0
+    BANK3            96      0       0
+    BANK2            96      0       0
+
+Pointer List with Targets:
+
+    None.
+
+Critical Paths under _main in COMMON
+
+    _main->_PWM_DEC
+    _main->_PWM_INC
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 3     3      0       0
+                                              3 COMMON     3     3      0
+                            _PWM_DEC
+                            _PWM_INC
+                           _PWM_INIT
+ ---------------------------------------------------------------------------------
+ (1) _PWM_INIT                                             0     0      0       0
+ ---------------------------------------------------------------------------------
+ (1) _PWM_INC                                              3     3      0       0
+                                              0 COMMON     3     3      0
+ ---------------------------------------------------------------------------------
+ (1) _PWM_DEC                                              3     3      0       0
+                                              0 COMMON     3     3      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 1
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _PWM_DEC
+   _PWM_INC
+   _PWM_INIT
+
+ Address spaces:
+Name               Size   Autos  Total    Cost      Usage
+BITCOMMON            E      0       0       0        0.0%
+EEDATA             100      0       0       0        0.0%
+NULL                 0      0       0       0        0.0%
+CODE                 0      0       0       0        0.0%
+COMMON               E      6       8       1       57.1%
+BITSFR0              0      0       0       1        0.0%
+SFR0                 0      0       0       1        0.0%
+BITSFR1              0      0       0       2        0.0%
+SFR1                 0      0       0       2        0.0%
+STACK                0      0       0       2        0.0%
+ABS                  0      0       8       3        0.0%
+BITBANK0            50      0       0       4        0.0%
+BITSFR3              0      0       0       4        0.0%
+SFR3                 0      0       0       4        0.0%
+BANK0               50      0       0       5        0.0%
+BITSFR2              0      0       0       5        0.0%
+SFR2                 0      0       0       5        0.0%
+BITBANK1            50      0       0       6        0.0%
+BANK1               50      0       0       7        0.0%
+BITBANK3            60      0       0       8        0.0%
+BANK3               60      0       0       9        0.0%
+BITBANK2            60      0       0      10        0.0%
+BANK2               60      0       0      11        0.0%
+DATA                 0      0       8      12        0.0%
+
+
+Microchip Technology PIC Macro Assembler V2.46 build 20240104201356 
+Symbol Table                                                                                   Mon Apr 08 13:00:33 2024
+
+                     l33 077B                       l36 07BC                       l45 07A1  
+                     l39 07C9                       u10 07C9                       u11 07C8  
+                     u20 07A1                       u21 07A0                       u15 07C5  
+                     u37 07DD                       u47 07EF                       u57 07AF  
+                     u67 0790                      l641 0779                      l651 079D  
+                    l643 07A2                      l645 07A5                      l637 076E  
+                    l661 07E4                      l653 07CA                      l647 077C  
+                    l639 0776                      l663 07E9                      l655 07CD  
+                    l649 0786                      l657 07D2                      l659 07D7  
+                    _PR2 0092                     _TMR2 0011                     _main 07CA  
+        __end_of_PWM_DEC 07A2          __end_of_PWM_INC 07CA                     btemp 007E  
+                   start 0000                    ?_main 0070                    _T2CON 0012  
+                  _TRISC 0087         __end_of_PWM_INIT 077C                    status 0003  
+                  wtemp0 007E          __initialization 07FA             __end_of_main 07FA  
+                 ??_main 0073                ??_PWM_DEC 0070                   _CCPR1L 0015  
+              ??_PWM_INC 0070  __end_of__initialization 07FC           __pcstackCOMMON 0070  
+              ?_PWM_INIT 0070               __pmaintext 07CA                  _CCP1CON 0017  
+             ??_PWM_INIT 0070                  _PWM_DEC 077C                  _PWM_INC 07A2  
+                __ptext1 076E                  __ptext2 07A2                  __ptext3 077C  
+   end_of_initialization 07FC      start_initialization 07FA              __pbssCOMMON 0076  
+              ___latbits 0002                 ?_PWM_DEC 0070                 ?_PWM_INC 0070  
+              _dutycycle 0076                 _PWM_INIT 076E  

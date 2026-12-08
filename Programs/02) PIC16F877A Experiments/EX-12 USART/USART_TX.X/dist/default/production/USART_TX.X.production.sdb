@@ -1,0 +1,78 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F877A ]
+[d frameptr 0 ]
+"10 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"22 D:\MATERIALS\Embedded\02) PIC15F877A Experiments\EX-12 USART\USART_TX.X\LCD.h
+[v _cmd cmd `(v  1 e 1 0 ]
+"32
+[v _dat dat `(v  1 e 1 0 ]
+"24 D:\MATERIALS\Embedded\02) PIC15F877A Experiments\EX-12 USART\USART_TX.X\MAIN.c
+[v _main main `(i  1 e 2 0 ]
+"7 D:\MATERIALS\Embedded\02) PIC15F877A Experiments\EX-12 USART\USART_TX.X\UART.h
+[v _USART_ASYNC_TX_RX USART_ASYNC_TX_RX `(v  1 e 1 0 ]
+"14
+[v _TX TX `(v  1 e 1 0 ]
+"27
+[v _TX_STRING TX_STRING `(v  1 e 1 0 ]
+"216 C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f877a.h
+[v _PORTB PORTB `VEuc  1 e 1 @6 ]
+"964
+[v _RCSTA RCSTA `VEuc  1 e 1 @24 ]
+"1059
+[v _TXREG TXREG `VEuc  1 e 1 @25 ]
+"1066
+[v _RCREG RCREG `VEuc  1 e 1 @26 ]
+"1999
+[v _TXSTA TXSTA `VEuc  1 e 1 @152 ]
+"2080
+[v _SPBRG SPBRG `VEuc  1 e 1 @153 ]
+"2747
+[v _RCIF RCIF `VEb  1 e 0 @101 ]
+"2768
+[v _RD5 RD5 `VEb  1 e 0 @69 ]
+"2771
+[v _RD6 RD6 `VEb  1 e 0 @70 ]
+"2774
+[v _RD7 RD7 `VEb  1 e 0 @71 ]
+"2981
+[v _TRISC6 TRISC6 `VEb  1 e 0 @1086 ]
+"2984
+[v _TRISC7 TRISC7 `VEb  1 e 0 @1087 ]
+"3020
+[v _TRMT TRMT `VEb  1 e 0 @1217 ]
+"24 D:\MATERIALS\Embedded\02) PIC15F877A Experiments\EX-12 USART\USART_TX.X\MAIN.c
+[v _main main `(i  1 e 2 0 ]
+{
+"34
+} 0
+"7 D:\MATERIALS\Embedded\02) PIC15F877A Experiments\EX-12 USART\USART_TX.X\UART.h
+[v _USART_ASYNC_TX_RX USART_ASYNC_TX_RX `(v  1 e 1 0 ]
+{
+"12
+} 0
+"27
+[v _TX_STRING TX_STRING `(v  1 e 1 0 ]
+{
+[v TX_STRING@S S `*.24uc  1 a 1 wreg ]
+[v TX_STRING@S S `*.24uc  1 a 1 wreg ]
+[v TX_STRING@S S `*.24uc  1 a 1 4 ]
+"34
+} 0
+"14
+[v _TX TX `(v  1 e 1 0 ]
+{
+[v TX@a a `uc  1 a 1 wreg ]
+[v TX@a a `uc  1 a 1 wreg ]
+"16
+[v TX@a a `uc  1 a 1 0 ]
+"18
+} 0

@@ -1,0 +1,10 @@
+14:06:08 **** Incremental Build of configuration Debug for project STM32F401-EXTERNAL_INTERRUPT ****
+make -j20 all 
+arm-none-eabi-size  STM32F401-EXTERNAL_INTERRUPT.elf 
+   text	   data	    bss	    dec	    hex	filename
+    904	      8	   1568	   2480	    9b0	STM32F401-EXTERNAL_INTERRUPT.elf
+Finished building: default.size.stdout
+ 
+
+14:06:08 Build Finished. 0 errors, 0 warnings. (took 229ms)
+

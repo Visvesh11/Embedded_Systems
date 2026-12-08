@@ -1,0 +1,6 @@
+../Src/USART2.c:3:5:__io_putchar	16	static
+../Src/USART2.c:9:6:USART2_TX_RX_INIT	8	static
+../Src/USART2.c:48:15:USART2_READ	4	static
+../Src/USART2.c:57:6:USART2_WRITE	16	static
+../Src/USART2.c:66:13:usart2_set_baudrate	24	static
+../Src/USART2.c:71:17:calculate_baudrate	16	static

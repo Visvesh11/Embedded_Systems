@@ -1,0 +1,52 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F877A ]
+[d frameptr 0 ]
+"10 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"15 D:\MATERIALS\Embedded\02) PIC15F877A Experiments\EX-4 Timer 1\EX-04 Timer 1.X\EX-4.c
+[v _main main `(i  1 e 2 0 ]
+"28
+[v _delay delay `(v  1 e 1 0 ]
+"37
+[v _timer1 timer1 `(v  1 e 1 0 ]
+"216 C:\Program Files\Microchip\xc8\v2.45\pic\include\proc\pic16f877a.h
+[v _PORTB PORTB `VEuc  1 e 1 @6 ]
+"641
+[v _TMR1L TMR1L `VEuc  1 e 1 @14 ]
+"648
+[v _TMR1H TMR1H `VEuc  1 e 1 @15 ]
+"655
+[v _T1CON T1CON `VEuc  1 e 1 @16 ]
+"1375
+[v _TRISB TRISB `VEuc  1 e 1 @134 ]
+"2894
+[v _TMR1IF TMR1IF `VEb  1 e 0 @96 ]
+"2897
+[v _TMR1ON TMR1ON `VEb  1 e 0 @128 ]
+"15 D:\MATERIALS\Embedded\02) PIC15F877A Experiments\EX-4 Timer 1\EX-04 Timer 1.X\EX-4.c
+[v _main main `(i  1 e 2 0 ]
+{
+"26
+} 0
+"28
+[v _delay delay `(v  1 e 1 0 ]
+{
+"30
+[v delay@i i `ui  1 a 2 2 ]
+"28
+[v delay@ms ms `ui  1 p 2 0 ]
+"35
+} 0
+"37
+[v _timer1 timer1 `(v  1 e 1 0 ]
+{
+"45
+} 0

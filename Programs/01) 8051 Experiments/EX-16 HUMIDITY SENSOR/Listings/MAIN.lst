@@ -1,0 +1,122 @@
+C51 COMPILER V9.60.0.0   MAIN                                                              12/28/2023 22:02:19 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\MAIN.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE MAIN.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\MAIN
+                    -.lst) TABS(2) OBJECT(.\Objects\MAIN.obj)
+
+line level    source
+
+   1          #include<reg51.h>
+   2          #include<stdio.h>
+   3          #include<string.h>
+   4          #include<LCD.h>
+   5          
+   6          sbit DHT11=P2^1;    /* Connect DHT11 output Pin to P2.1 Pin */
+   7          int I_RH,D_RH,I_Temp,D_Temp,CheckSum; 
+   8          
+   9          void timer_delay20ms()    /* Timer0 delay function */
+  10          {
+  11   1        TMOD = 0x01;
+  12   1        TH0 = 0xB8;   /* Load higher 8-bit in TH0 */
+  13   1        TL0 = 0x0C;   /* Load lower 8-bit in TL0 */
+  14   1        TR0 = 1;    /* Start timer0 */
+  15   1        while(TF0 == 0);  /* Wait until timer0 flag set */
+  16   1        TR0 = 0;    /* Stop timer0 */
+  17   1        TF0 = 0;    /* Clear timer0 flag */
+  18   1      }
+  19          
+  20          void timer_delay30us()    /* Timer0 delay function */
+  21          {
+  22   1        TMOD = 0x01;    /* Timer0 mode1 (16-bit timer mode) */
+  23   1        TH0 = 0xFF;   /* Load higher 8-bit in TH0 */
+  24   1        TL0 = 0xF1;   /* Load lower 8-bit in TL0 */
+  25   1        TR0 = 1;    /* Start timer0 */
+  26   1        while(TF0 == 0);  /* Wait until timer0 flag set */
+  27   1        TR0 = 0;    /* Stop timer0 */
+  28   1        TF0 = 0;    /* Clear timer0 flag */
+  29   1      }
+  30          
+  31          void Request()      /* Microcontroller send request */
+  32          {
+  33   1        DHT11 = 0;    /* set to low pin */
+  34   1        timer_delay20ms();  /* wait for 20ms */
+  35   1        DHT11 = 1;    /* set to high pin */
+  36   1      }
+  37          
+  38          void Response()     /* Receive response from DHT11 */
+  39          {
+  40   1        while(DHT11==1);
+  41   1        while(DHT11==0);
+  42   1        while(DHT11==1);
+  43   1      }
+  44          
+  45          int Receive_data()    /* Receive data */
+  46          {
+  47   1        int q,c=0;  
+  48   1        for (q=0; q<8; q++)
+  49   1        {
+  50   2          while(DHT11==0);/* check received bit 0 or 1 */
+  51   2          timer_delay30us();
+  52   2          if(DHT11 == 1)  /* If high pulse is greater than 30ms */
+  53   2          c = (c<<1)|(0x01);/* Then its logic HIGH */
+  54   2          else    /* otherwise its logic LOW */
+C51 COMPILER V9.60.0.0   MAIN                                                              12/28/2023 22:02:19 PAGE 2   
+
+  55   2          c = (c<<1);
+  56   2          while(DHT11==1);
+  57   2        }
+  58   1        return c;
+  59   1      }
+  60          
+  61          void main()
+  62          {
+  63   1        unsigned char dat[20];
+  64   1        lcd_init();   /* initialize LCD */
+  65   1        
+  66   1        while(1)
+  67   1        {   
+  68   2          Request();  /* send start pulse */
+  69   2          Response(); /* receive response */
+  70   2          
+  71   2          I_RH=Receive_data();  /* store first eight bit in I_RH */
+  72   2          D_RH=Receive_data();  /* store next eight bit in D_RH */
+  73   2          I_Temp=Receive_data();  /* store next eight bit in I_Temp */
+  74   2          D_Temp=Receive_data();  /* store next eight bit in D_Temp */
+  75   2          CheckSum=Receive_data();/* store next eight bit in CheckSum */
+  76   2      
+  77   2          if ((I_RH + D_RH + I_Temp + D_Temp) != CheckSum)
+  78   2          {
+  79   3            show_dat("Error!");
+  80   3          }
+  81   2          
+  82   2          else
+  83   2          {
+  84   3            sprintf(dat,"Hum = %d.%d",I_RH,D_RH);
+  85   3            show_dat(dat);
+  86   3            sprintf(dat,"Tem = %d.%d",I_Temp,D_Temp);   
+  87   3            show_dat(dat);
+  88   3            show_dat(0xfd);
+  89   3            show_dat("C");
+  90   3            show_dat(dat);
+  91   3            sprintf(dat,"%d   ",CheckSum);
+  92   3            show_dat(dat);
+  93   3          }   
+  94   2          lcd_delay(100);
+  95   2        } 
+  96   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    450    ----
+   CONSTANT SIZE    =     39    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     10      23
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

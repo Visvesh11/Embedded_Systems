@@ -1,0 +1,10 @@
+12:38:43 **** Incremental Build of configuration Debug for project STM32F401-I2C ****
+make -j20 all 
+arm-none-eabi-size  STM32F401-I2C.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1676	      8	   1568	   3252	    cb4	STM32F401-I2C.elf
+Finished building: default.size.stdout
+ 
+
+12:38:43 Build Finished. 0 errors, 0 warnings. (took 151ms)
+

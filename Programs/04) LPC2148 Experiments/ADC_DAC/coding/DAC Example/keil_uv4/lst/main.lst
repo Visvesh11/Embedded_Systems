@@ -1,0 +1,423 @@
+L 1 "..\Src\main.c"
+N#include <LPC214x.h>
+L 1 "D:\working\software\keiluv4\ARM\Inc\Philips\LPC214x.h" 1
+N/***********************************************************************/
+N/*  This file is part of the uVision/ARM development tools             */
+N/*  Copyright KEIL ELEKTRONIK GmbH 2002-2005                           */
+N/***********************************************************************/
+N/*                                                                     */
+N/*  LPC214X.H:  Header file for Philips LPC2141/42/44/46/48            */
+N/*                                                                     */
+N/***********************************************************************/
+N
+N#ifndef __LPC214x_H
+N#define __LPC214x_H
+N
+N/* Vectored Interrupt Controller (VIC) */
+N#define VICIRQStatus    (*((volatile unsigned long *) 0xFFFFF000))
+N#define VICFIQStatus    (*((volatile unsigned long *) 0xFFFFF004))
+N#define VICRawIntr      (*((volatile unsigned long *) 0xFFFFF008))
+N#define VICIntSelect    (*((volatile unsigned long *) 0xFFFFF00C))
+N#define VICIntEnable    (*((volatile unsigned long *) 0xFFFFF010))
+N#define VICIntEnClr     (*((volatile unsigned long *) 0xFFFFF014))
+N#define VICSoftInt      (*((volatile unsigned long *) 0xFFFFF018))
+N#define VICSoftIntClr   (*((volatile unsigned long *) 0xFFFFF01C))
+N#define VICProtection   (*((volatile unsigned long *) 0xFFFFF020))
+N#define VICVectAddr     (*((volatile unsigned long *) 0xFFFFF030))
+N#define VICDefVectAddr  (*((volatile unsigned long *) 0xFFFFF034))
+N#define VICVectAddr0    (*((volatile unsigned long *) 0xFFFFF100))
+N#define VICVectAddr1    (*((volatile unsigned long *) 0xFFFFF104))
+N#define VICVectAddr2    (*((volatile unsigned long *) 0xFFFFF108))
+N#define VICVectAddr3    (*((volatile unsigned long *) 0xFFFFF10C))
+N#define VICVectAddr4    (*((volatile unsigned long *) 0xFFFFF110))
+N#define VICVectAddr5    (*((volatile unsigned long *) 0xFFFFF114))
+N#define VICVectAddr6    (*((volatile unsigned long *) 0xFFFFF118))
+N#define VICVectAddr7    (*((volatile unsigned long *) 0xFFFFF11C))
+N#define VICVectAddr8    (*((volatile unsigned long *) 0xFFFFF120))
+N#define VICVectAddr9    (*((volatile unsigned long *) 0xFFFFF124))
+N#define VICVectAddr10   (*((volatile unsigned long *) 0xFFFFF128))
+N#define VICVectAddr11   (*((volatile unsigned long *) 0xFFFFF12C))
+N#define VICVectAddr12   (*((volatile unsigned long *) 0xFFFFF130))
+N#define VICVectAddr13   (*((volatile unsigned long *) 0xFFFFF134))
+N#define VICVectAddr14   (*((volatile unsigned long *) 0xFFFFF138))
+N#define VICVectAddr15   (*((volatile unsigned long *) 0xFFFFF13C))
+N#define VICVectCntl0    (*((volatile unsigned long *) 0xFFFFF200))
+N#define VICVectCntl1    (*((volatile unsigned long *) 0xFFFFF204))
+N#define VICVectCntl2    (*((volatile unsigned long *) 0xFFFFF208))
+N#define VICVectCntl3    (*((volatile unsigned long *) 0xFFFFF20C))
+N#define VICVectCntl4    (*((volatile unsigned long *) 0xFFFFF210))
+N#define VICVectCntl5    (*((volatile unsigned long *) 0xFFFFF214))
+N#define VICVectCntl6    (*((volatile unsigned long *) 0xFFFFF218))
+N#define VICVectCntl7    (*((volatile unsigned long *) 0xFFFFF21C))
+N#define VICVectCntl8    (*((volatile unsigned long *) 0xFFFFF220))
+N#define VICVectCntl9    (*((volatile unsigned long *) 0xFFFFF224))
+N#define VICVectCntl10   (*((volatile unsigned long *) 0xFFFFF228))
+N#define VICVectCntl11   (*((volatile unsigned long *) 0xFFFFF22C))
+N#define VICVectCntl12   (*((volatile unsigned long *) 0xFFFFF230))
+N#define VICVectCntl13   (*((volatile unsigned long *) 0xFFFFF234))
+N#define VICVectCntl14   (*((volatile unsigned long *) 0xFFFFF238))
+N#define VICVectCntl15   (*((volatile unsigned long *) 0xFFFFF23C))
+N
+N/* Pin Connect Block */
+N#define PINSEL0         (*((volatile unsigned long *) 0xE002C000))
+N#define PINSEL1         (*((volatile unsigned long *) 0xE002C004))
+N#define PINSEL2         (*((volatile unsigned long *) 0xE002C014))
+N
+N/* General Purpose Input/Output (GPIO) */
+N#define IOPIN0          (*((volatile unsigned long *) 0xE0028000))
+N#define IOSET0          (*((volatile unsigned long *) 0xE0028004))
+N#define IODIR0          (*((volatile unsigned long *) 0xE0028008))
+N#define IOCLR0          (*((volatile unsigned long *) 0xE002800C))
+N#define IOPIN1          (*((volatile unsigned long *) 0xE0028010))
+N#define IOSET1          (*((volatile unsigned long *) 0xE0028014))
+N#define IODIR1          (*((volatile unsigned long *) 0xE0028018))
+N#define IOCLR1          (*((volatile unsigned long *) 0xE002801C))
+N#define IO0PIN          (*((volatile unsigned long *) 0xE0028000))
+N#define IO0SET          (*((volatile unsigned long *) 0xE0028004))
+N#define IO0DIR          (*((volatile unsigned long *) 0xE0028008))
+N#define IO0CLR          (*((volatile unsigned long *) 0xE002800C))
+N#define IO1PIN          (*((volatile unsigned long *) 0xE0028010))
+N#define IO1SET          (*((volatile unsigned long *) 0xE0028014))
+N#define IO1DIR          (*((volatile unsigned long *) 0xE0028018))
+N#define IO1CLR          (*((volatile unsigned long *) 0xE002801C))
+N#define FIO0DIR         (*((volatile unsigned long *) 0x3FFFC000))
+N#define FIO0MASK        (*((volatile unsigned long *) 0x3FFFC010))
+N#define FIO0PIN         (*((volatile unsigned long *) 0x3FFFC014))
+N#define FIO0SET         (*((volatile unsigned long *) 0x3FFFC018))
+N#define FIO0CLR         (*((volatile unsigned long *) 0x3FFFC01C))
+N#define FIO1DIR         (*((volatile unsigned long *) 0x3FFFC020))
+N#define FIO1MASK        (*((volatile unsigned long *) 0x3FFFC030))
+N#define FIO1PIN         (*((volatile unsigned long *) 0x3FFFC034))
+N#define FIO1SET         (*((volatile unsigned long *) 0x3FFFC038))
+N#define FIO1CLR         (*((volatile unsigned long *) 0x3FFFC03C))
+N
+N/* Memory Accelerator Module (MAM) */
+N#define MAMCR           (*((volatile unsigned char *) 0xE01FC000))
+N#define MAMTIM          (*((volatile unsigned char *) 0xE01FC004))
+N#define MEMMAP          (*((volatile unsigned char *) 0xE01FC040))
+N
+N/* Phase Locked Loop 0 (PLL0) */
+N#define PLL0CON         (*((volatile unsigned char *) 0xE01FC080))
+N#define PLL0CFG         (*((volatile unsigned char *) 0xE01FC084))
+N#define PLL0STAT        (*((volatile unsigned short*) 0xE01FC088))
+N#define PLL0FEED        (*((volatile unsigned char *) 0xE01FC08C))
+N
+N/* Phase Locked Loop 1 (PLL1) */
+N#define PLL1CON         (*((volatile unsigned char *) 0xE01FC0A0))
+N#define PLL1CFG         (*((volatile unsigned char *) 0xE01FC0A4))
+N#define PLL1STAT        (*((volatile unsigned short*) 0xE01FC0A8))
+N#define PLL1FEED        (*((volatile unsigned char *) 0xE01FC0AC))
+N
+N/* VPB Divider */
+N#define VPBDIV          (*((volatile unsigned char *) 0xE01FC100))
+N
+N/* Power Control */
+N#define PCON            (*((volatile unsigned char *) 0xE01FC0C0))
+N#define PCONP           (*((volatile unsigned long *) 0xE01FC0C4))
+N
+N/* External Interrupts */
+N#define EXTINT          (*((volatile unsigned char *) 0xE01FC140))
+N#define INTWAKE         (*((volatile unsigned short*) 0xE01FC144))
+N#define EXTMODE         (*((volatile unsigned char *) 0xE01FC148))
+N#define EXTPOLAR        (*((volatile unsigned char *) 0xE01FC14C))
+N
+N/* Reset */
+N#define RSID            (*((volatile unsigned char *) 0xE01FC180))
+N
+N/* Code Security / Debugging */
+N#define CSPR            (*((volatile unsigned char *) 0xE01FC184))
+N
+N/* System Control Miscellaneous */
+N#define SCS             (*((volatile unsigned long *) 0xE01FC1A0))
+N
+N/* Timer 0 */
+N#define T0IR            (*((volatile unsigned long *) 0xE0004000))
+N#define T0TCR           (*((volatile unsigned long *) 0xE0004004))
+N#define T0TC            (*((volatile unsigned long *) 0xE0004008))
+N#define T0PR            (*((volatile unsigned long *) 0xE000400C))
+N#define T0PC            (*((volatile unsigned long *) 0xE0004010))
+N#define T0MCR           (*((volatile unsigned long *) 0xE0004014))
+N#define T0MR0           (*((volatile unsigned long *) 0xE0004018))
+N#define T0MR1           (*((volatile unsigned long *) 0xE000401C))
+N#define T0MR2           (*((volatile unsigned long *) 0xE0004020))
+N#define T0MR3           (*((volatile unsigned long *) 0xE0004024))
+N#define T0CCR           (*((volatile unsigned long *) 0xE0004028))
+N#define T0CR0           (*((volatile unsigned long *) 0xE000402C))
+N#define T0CR1           (*((volatile unsigned long *) 0xE0004030))
+N#define T0CR2           (*((volatile unsigned long *) 0xE0004034))
+N#define T0CR3           (*((volatile unsigned long *) 0xE0004038))
+N#define T0EMR           (*((volatile unsigned long *) 0xE000403C))
+N#define T0CTCR          (*((volatile unsigned long *) 0xE0004070))
+N
+N/* Timer 1 */
+N#define T1IR            (*((volatile unsigned long *) 0xE0008000))
+N#define T1TCR           (*((volatile unsigned long *) 0xE0008004))
+N#define T1TC            (*((volatile unsigned long *) 0xE0008008))
+N#define T1PR            (*((volatile unsigned long *) 0xE000800C))
+N#define T1PC            (*((volatile unsigned long *) 0xE0008010))
+N#define T1MCR           (*((volatile unsigned long *) 0xE0008014))
+N#define T1MR0           (*((volatile unsigned long *) 0xE0008018))
+N#define T1MR1           (*((volatile unsigned long *) 0xE000801C))
+N#define T1MR2           (*((volatile unsigned long *) 0xE0008020))
+N#define T1MR3           (*((volatile unsigned long *) 0xE0008024))
+N#define T1CCR           (*((volatile unsigned long *) 0xE0008028))
+N#define T1CR0           (*((volatile unsigned long *) 0xE000802C))
+N#define T1CR1           (*((volatile unsigned long *) 0xE0008030))
+N#define T1CR2           (*((volatile unsigned long *) 0xE0008034))
+N#define T1CR3           (*((volatile unsigned long *) 0xE0008038))
+N#define T1EMR           (*((volatile unsigned long *) 0xE000803C))
+N#define T1CTCR          (*((volatile unsigned long *) 0xE0008070))
+N
+N/* Pulse Width Modulator (PWM) */
+N#define PWMIR           (*((volatile unsigned long *) 0xE0014000))
+N#define PWMTCR          (*((volatile unsigned long *) 0xE0014004))
+N#define PWMTC           (*((volatile unsigned long *) 0xE0014008))
+N#define PWMPR           (*((volatile unsigned long *) 0xE001400C))
+N#define PWMPC           (*((volatile unsigned long *) 0xE0014010))
+N#define PWMMCR          (*((volatile unsigned long *) 0xE0014014))
+N#define PWMMR0          (*((volatile unsigned long *) 0xE0014018))
+N#define PWMMR1          (*((volatile unsigned long *) 0xE001401C))
+N#define PWMMR2          (*((volatile unsigned long *) 0xE0014020))
+N#define PWMMR3          (*((volatile unsigned long *) 0xE0014024))
+N#define PWMMR4          (*((volatile unsigned long *) 0xE0014040))
+N#define PWMMR5          (*((volatile unsigned long *) 0xE0014044))
+N#define PWMMR6          (*((volatile unsigned long *) 0xE0014048))
+N#define PWMPCR          (*((volatile unsigned long *) 0xE001404C))
+N#define PWMLER          (*((volatile unsigned long *) 0xE0014050))
+N
+N/* Universal Asynchronous Receiver Transmitter 0 (UART0) */
+N#define U0RBR           (*((volatile unsigned char *) 0xE000C000))
+N#define U0THR           (*((volatile unsigned char *) 0xE000C000))
+N#define U0IER           (*((volatile unsigned long *) 0xE000C004))
+N#define U0IIR           (*((volatile unsigned long *) 0xE000C008))
+N#define U0FCR           (*((volatile unsigned char *) 0xE000C008))
+N#define U0LCR           (*((volatile unsigned char *) 0xE000C00C))
+N#define U0MCR           (*((volatile unsigned char *) 0xE000C010))
+N#define U0LSR           (*((volatile unsigned char *) 0xE000C014))
+N#define U0MSR           (*((volatile unsigned char *) 0xE000C018))
+N#define U0SCR           (*((volatile unsigned char *) 0xE000C01C))
+N#define U0DLL           (*((volatile unsigned char *) 0xE000C000))
+N#define U0DLM           (*((volatile unsigned char *) 0xE000C004))
+N#define U0ACR           (*((volatile unsigned long *) 0xE000C020))
+N#define U0FDR           (*((volatile unsigned long *) 0xE000C028))
+N#define U0TER           (*((volatile unsigned char *) 0xE000C030))
+N
+N/* Universal Asynchronous Receiver Transmitter 1 (UART1) */
+N#define U1RBR           (*((volatile unsigned char *) 0xE0010000))
+N#define U1THR           (*((volatile unsigned char *) 0xE0010000))
+N#define U1IER           (*((volatile unsigned long *) 0xE0010004))
+N#define U1IIR           (*((volatile unsigned long *) 0xE0010008))
+N#define U1FCR           (*((volatile unsigned char *) 0xE0010008))
+N#define U1LCR           (*((volatile unsigned char *) 0xE001000C))
+N#define U1MCR           (*((volatile unsigned char *) 0xE0010010))
+N#define U1LSR           (*((volatile unsigned char *) 0xE0010014))
+N#define U1MSR           (*((volatile unsigned char *) 0xE0010018))
+N#define U1SCR           (*((volatile unsigned char *) 0xE001001C))
+N#define U1DLL           (*((volatile unsigned char *) 0xE0010000))
+N#define U1DLM           (*((volatile unsigned char *) 0xE0010004))
+N#define U1ACR           (*((volatile unsigned long *) 0xE0010020))
+N#define U1FDR           (*((volatile unsigned long *) 0xE0010028))
+N#define U1TER           (*((volatile unsigned char *) 0xE0010030))
+N
+N/* I2C Interface 0 */
+N#define I2C0CONSET      (*((volatile unsigned char *) 0xE001C000))
+N#define I2C0STAT        (*((volatile unsigned char *) 0xE001C004))
+N#define I2C0DAT         (*((volatile unsigned char *) 0xE001C008))
+N#define I2C0ADR         (*((volatile unsigned char *) 0xE001C00C))
+N#define I2C0SCLH        (*((volatile unsigned short*) 0xE001C010))
+N#define I2C0SCLL        (*((volatile unsigned short*) 0xE001C014))
+N#define I2C0CONCLR      (*((volatile unsigned char *) 0xE001C018))
+N
+N/* I2C Interface 1 */
+N#define I2C1CONSET      (*((volatile unsigned char *) 0xE005C000))
+N#define I2C1STAT        (*((volatile unsigned char *) 0xE005C004))
+N#define I2C1DAT         (*((volatile unsigned char *) 0xE005C008))
+N#define I2C1ADR         (*((volatile unsigned char *) 0xE005C00C))
+N#define I2C1SCLH        (*((volatile unsigned short*) 0xE005C010))
+N#define I2C1SCLL        (*((volatile unsigned short*) 0xE005C014))
+N#define I2C1CONCLR      (*((volatile unsigned char *) 0xE005C018))
+N
+N/* SPI0 (Serial Peripheral Interface 0) */
+N#define S0SPCR          (*((volatile unsigned short*) 0xE0020000))
+N#define S0SPSR          (*((volatile unsigned char *) 0xE0020004))
+N#define S0SPDR          (*((volatile unsigned short*) 0xE0020008))
+N#define S0SPCCR         (*((volatile unsigned char *) 0xE002000C))
+N#define S0SPINT         (*((volatile unsigned char *) 0xE002001C))
+N
+N/* SSP Controller (SPI1) */
+N#define SSPCR0          (*((volatile unsigned short*) 0xE0068000))
+N#define SSPCR1          (*((volatile unsigned char *) 0xE0068004))
+N#define SSPDR           (*((volatile unsigned short*) 0xE0068008))
+N#define SSPSR           (*((volatile unsigned char *) 0xE006800C))
+N#define SSPCPSR         (*((volatile unsigned char *) 0xE0068010))
+N#define SSPIMSC         (*((volatile unsigned char *) 0xE0068014))
+N#define SSPRIS          (*((volatile unsigned char *) 0xE0068018))
+N#define SSPMIS          (*((volatile unsigned char *) 0xE006801C))
+N#define SSPICR          (*((volatile unsigned char *) 0xE0068020))
+N
+N/* Real Time Clock */
+N#define ILR             (*((volatile unsigned char *) 0xE0024000))
+N#define CTC             (*((volatile unsigned short*) 0xE0024004))
+N#define CCR             (*((volatile unsigned char *) 0xE0024008))
+N#define CIIR            (*((volatile unsigned char *) 0xE002400C))
+N#define AMR             (*((volatile unsigned char *) 0xE0024010))
+N#define CTIME0          (*((volatile unsigned long *) 0xE0024014))
+N#define CTIME1          (*((volatile unsigned long *) 0xE0024018))
+N#define CTIME2          (*((volatile unsigned long *) 0xE002401C))
+N#define SEC             (*((volatile unsigned char *) 0xE0024020))
+N#define MIN             (*((volatile unsigned char *) 0xE0024024))
+N#define HOUR            (*((volatile unsigned char *) 0xE0024028))
+N#define DOM             (*((volatile unsigned char *) 0xE002402C))
+N#define DOW             (*((volatile unsigned char *) 0xE0024030))
+N#define DOY             (*((volatile unsigned short*) 0xE0024034))
+N#define MONTH           (*((volatile unsigned char *) 0xE0024038))
+N#define YEAR            (*((volatile unsigned short*) 0xE002403C))
+N#define ALSEC           (*((volatile unsigned char *) 0xE0024060))
+N#define ALMIN           (*((volatile unsigned char *) 0xE0024064))
+N#define ALHOUR          (*((volatile unsigned char *) 0xE0024068))
+N#define ALDOM           (*((volatile unsigned char *) 0xE002406C))
+N#define ALDOW           (*((volatile unsigned char *) 0xE0024070))
+N#define ALDOY           (*((volatile unsigned short*) 0xE0024074))
+N#define ALMON           (*((volatile unsigned char *) 0xE0024078))
+N#define ALYEAR          (*((volatile unsigned short*) 0xE002407C))
+N#define PREINT          (*((volatile unsigned short*) 0xE0024080))
+N#define PREFRAC         (*((volatile unsigned short*) 0xE0024084))
+N
+N/* A/D Converter 0 (AD0) */
+N#define AD0CR           (*((volatile unsigned long *) 0xE0034000))
+N#define AD0GDR          (*((volatile unsigned long *) 0xE0034004))
+N#define AD0STAT         (*((volatile unsigned long *) 0xE0034030))
+N#define AD0INTEN        (*((volatile unsigned long *) 0xE003400C))
+N#define AD0DR0          (*((volatile unsigned long *) 0xE0034010))
+N#define AD0DR1          (*((volatile unsigned long *) 0xE0034014))
+N#define AD0DR2          (*((volatile unsigned long *) 0xE0034018))
+N#define AD0DR3          (*((volatile unsigned long *) 0xE003401C))
+N#define AD0DR4          (*((volatile unsigned long *) 0xE0034020))
+N#define AD0DR5          (*((volatile unsigned long *) 0xE0034024))
+N#define AD0DR6          (*((volatile unsigned long *) 0xE0034028))
+N#define AD0DR7          (*((volatile unsigned long *) 0xE003402C))
+N
+N/* A/D Converter 1 (AD1) */
+N#define AD1CR           (*((volatile unsigned long *) 0xE0060000))
+N#define AD1GDR          (*((volatile unsigned long *) 0xE0060004))
+N#define AD1STAT         (*((volatile unsigned long *) 0xE0060030))
+N#define AD1INTEN        (*((volatile unsigned long *) 0xE006000C))
+N#define AD1DR0          (*((volatile unsigned long *) 0xE0060010))
+N#define AD1DR1          (*((volatile unsigned long *) 0xE0060014))
+N#define AD1DR2          (*((volatile unsigned long *) 0xE0060018))
+N#define AD1DR3          (*((volatile unsigned long *) 0xE006001C))
+N#define AD1DR4          (*((volatile unsigned long *) 0xE0060020))
+N#define AD1DR5          (*((volatile unsigned long *) 0xE0060024))
+N#define AD1DR6          (*((volatile unsigned long *) 0xE0060028))
+N#define AD1DR7          (*((volatile unsigned long *) 0xE006002C))
+N
+N/* A/D Converter Global */
+N#define ADGSR           (*((volatile unsigned long *) 0xE0034008))
+N
+N/* D/A Converter */
+N#define DACR            (*((volatile unsigned long *) 0xE006C000))
+N
+N/* Watchdog */
+N#define WDMOD           (*((volatile unsigned char *) 0xE0000000))
+N#define WDTC            (*((volatile unsigned long *) 0xE0000004))
+N#define WDFEED          (*((volatile unsigned char *) 0xE0000008))
+N#define WDTV            (*((volatile unsigned long *) 0xE000000C))
+N
+N/* USB Controller */
+N#define USBIntSt        (*((volatile unsigned long *) 0xE01FC1C0))
+N#define USBDevIntSt     (*((volatile unsigned long *) 0xE0090000))
+N#define USBDevIntEn     (*((volatile unsigned long *) 0xE0090004))
+N#define USBDevIntClr    (*((volatile unsigned long *) 0xE0090008))
+N#define USBDevIntSet    (*((volatile unsigned long *) 0xE009000C))
+N#define USBDevIntPri    (*((volatile unsigned char *) 0xE009002C))
+N#define USBEpIntSt      (*((volatile unsigned long *) 0xE0090030))
+N#define USBEpIntEn      (*((volatile unsigned long *) 0xE0090034))
+N#define USBEpIntClr     (*((volatile unsigned long *) 0xE0090038))
+N#define USBEpIntSet     (*((volatile unsigned long *) 0xE009003C))
+N#define USBEpIntPri     (*((volatile unsigned long *) 0xE0090040))
+N#define USBReEp         (*((volatile unsigned long *) 0xE0090044))
+N#define USBEpInd        (*((volatile unsigned long *) 0xE0090048))
+N#define USBMaxPSize     (*((volatile unsigned long *) 0xE009004C))
+N#define USBRxData       (*((volatile unsigned long *) 0xE0090018))
+N#define USBRxPLen       (*((volatile unsigned long *) 0xE0090020))
+N#define USBTxData       (*((volatile unsigned long *) 0xE009001C))
+N#define USBTxPLen       (*((volatile unsigned long *) 0xE0090024))
+N#define USBCtrl         (*((volatile unsigned long *) 0xE0090028))
+N#define USBCmdCode      (*((volatile unsigned long *) 0xE0090010))
+N#define USBCmdData      (*((volatile unsigned long *) 0xE0090014))
+N#define USBDMARSt       (*((volatile unsigned long *) 0xE0090050))
+N#define USBDMARClr      (*((volatile unsigned long *) 0xE0090054))
+N#define USBDMARSet      (*((volatile unsigned long *) 0xE0090058))
+N#define USBUDCAH        (*((volatile unsigned long *) 0xE0090080))
+N#define USBEpDMASt      (*((volatile unsigned long *) 0xE0090084))
+N#define USBEpDMAEn      (*((volatile unsigned long *) 0xE0090088))
+N#define USBEpDMADis     (*((volatile unsigned long *) 0xE009008C))
+N#define USBDMAIntSt     (*((volatile unsigned long *) 0xE0090090))
+N#define USBDMAIntEn     (*((volatile unsigned long *) 0xE0090094))
+N#define USBEoTIntSt     (*((volatile unsigned long *) 0xE00900A0))
+N#define USBEoTIntClr    (*((volatile unsigned long *) 0xE00900A4))
+N#define USBEoTIntSet    (*((volatile unsigned long *) 0xE00900A8))
+N#define USBNDDRIntSt    (*((volatile unsigned long *) 0xE00900AC))
+N#define USBNDDRIntClr   (*((volatile unsigned long *) 0xE00900B0))
+N#define USBNDDRIntSet   (*((volatile unsigned long *) 0xE00900B4))
+N#define USBSysErrIntSt  (*((volatile unsigned long *) 0xE00900B8))
+N#define USBSysErrIntClr (*((volatile unsigned long *) 0xE00900BC))
+N#define USBSysErrIntSet (*((volatile unsigned long *) 0xE00900C0))
+N
+N
+N
+N
+N#endif  // __LPC214x_H
+L 2 "..\Src\main.c" 2
+N
+N
+Nvoid init_PLL0(void);
+N
+Nint main()
+N{
+N    
+N    init_PLL0();    // set the PCLK to 30Mhz
+N
+N    PINSEL0 =0x00000000; 
+X    (*((volatile unsigned long *) 0xE002C000)) =0x00000000; 
+N    PINSEL1 =(0x02<<18);  // set as DAC AOUT
+X    (*((volatile unsigned long *) 0xE002C004)) =(0x02<<18);  
+N    PINSEL2 =0x00000000;
+X    (*((volatile unsigned long *) 0xE002C014)) =0x00000000;
+N    
+N    DACR = (0x1<<16) ;
+X    (*((volatile unsigned long *) 0xE006C000)) = (0x1<<16) ;
+N    DACR |= (0x258<<6) ;
+X    (*((volatile unsigned long *) 0xE006C000)) |= (0x258<<6) ;
+N
+N    while(1);
+N}
+N
+Nvoid init_PLL0(void)
+N{
+N
+N    PLL0CFG = 0x00000024;
+X    (*((volatile unsigned char *) 0xE01FC084)) = 0x00000024;
+N    
+N    PLL0CON = 0x00000001;
+X    (*((volatile unsigned char *) 0xE01FC080)) = 0x00000001;
+N    
+N    PLL0FEED = 0x000000AA;
+X    (*((volatile unsigned char *) 0xE01FC08C)) = 0x000000AA;
+N    PLL0FEED = 0x00000055;
+X    (*((volatile unsigned char *) 0xE01FC08C)) = 0x00000055;
+N
+N    while( !( PLL0STAT & 0x00000400 ));
+X    while( !( (*((volatile unsigned short*) 0xE01FC088)) & 0x00000400 ));
+N
+N    PLL0CON = 0x00000003;
+X    (*((volatile unsigned char *) 0xE01FC080)) = 0x00000003;
+N
+N    PLL0FEED = 0x000000AA;
+X    (*((volatile unsigned char *) 0xE01FC08C)) = 0x000000AA;
+N    PLL0FEED = 0x00000055;
+X    (*((volatile unsigned char *) 0xE01FC08C)) = 0x00000055;
+N
+N    VPBDIV = 0x00000002; // PCLK is  i.e 30Mhz
+X    (*((volatile unsigned char *) 0xE01FC100)) = 0x00000002; 
+N}

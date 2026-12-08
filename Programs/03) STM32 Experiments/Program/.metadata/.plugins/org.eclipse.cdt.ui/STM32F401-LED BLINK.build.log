@@ -1,0 +1,10 @@
+16:50:22 **** Incremental Build of configuration Debug for project STM32F401-LED BLINK ****
+make -j20 all 
+arm-none-eabi-size  STM32F401-LED\ BLINK.elf 
+   text	   data	    bss	    dec	    hex	filename
+    740	      8	   1568	   2316	    90c	STM32F401-LED BLINK.elf
+Finished building: default.size.stdout
+ 
+
+16:50:22 Build Finished. 0 errors, 0 warnings. (took 298ms)
+

@@ -1,0 +1,69 @@
+C51 COMPILER V9.60.0.0   MAIN                                                              12/28/2023 21:29:28 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\MAIN.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE MAIN.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\MAIN
+                    -.lst) TABS(2) OBJECT(.\Objects\MAIN.obj)
+
+line level    source
+
+   1          #include<reg51.h>
+   2          
+   3          sbit servo = P0^0;
+   4          
+   5          void servo_delay(int a); // min a = 1000 and max a = 2000
+   6          void delay();
+   7          
+   8          void delay()
+   9          {
+  10   1        int i,j;
+  11   1        for (i=0;i<5000;i++)
+  12   1        for (j=0;j<100;j++);
+  13   1      }
+  14          
+  15          void servo_delay(int a)
+  16          {
+  17   1        int m;
+  18   1        for(m=0;m<a;m++)
+  19   1        {
+  20   2          TH0=0xFE;
+  21   2          TL0=0x33;
+  22   2          TR0=1;
+  23   2          while(TF0==0);
+  24   2          TF0=0;
+  25   2          TR0=0;
+  26   2        }
+  27   1      }
+  28          
+  29          int main()
+  30          {
+  31   1        int i;
+  32   1        P0=0x00;
+  33   1        while(1)
+  34   1        {
+  35   2          for(i=2;i<5;i++)
+  36   2          {
+  37   3            servo = 1;
+  38   3            servo_delay(i);
+  39   3            servo = 0;
+  40   3            delay();
+  41   3          }
+  42   2        }
+  43   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    102    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+C51 COMPILER V9.60.0.0   MAIN                                                              12/28/2023 21:29:28 PAGE 2   
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

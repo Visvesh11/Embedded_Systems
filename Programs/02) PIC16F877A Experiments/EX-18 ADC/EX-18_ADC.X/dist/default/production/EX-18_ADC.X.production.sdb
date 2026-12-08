@@ -1,0 +1,204 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F877A ]
+[d frameptr 0 ]
+"8 D:\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-18 ADC\EX-18_ADC.X\ADC.h
+[v _ADC_init ADC_init `(v  1 e 1 0 ]
+"16
+[v _ADC_start ADC_start `(v  1 e 1 0 ]
+"505 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\doprnt.c
+[v _sprintf sprintf `(i  1 e 2 0 ]
+"43 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\fltol.c
+[v ___fltol __fltol `(l  1 e 4 0 ]
+"8 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\isdigit.c
+[v _isdigit isdigit `(b  1 e 0 0 ]
+"5 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+"5 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+"10 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"15 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\Umul16.c
+[v ___wmul __wmul `(ui  1 e 2 0 ]
+"4 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"10 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\xxtofl.c
+[v ___xxtofl __xxtofl `(d  1 e 4 0 ]
+"6 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"15 D:\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-18 ADC\EX-18_ADC.X\Ex-18.c
+[v _main main `(i  1 e 2 0 ]
+"12 D:\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-18 ADC\EX-18_ADC.X\LCD.h
+[v _lcd_init lcd_init `(v  1 e 1 0 ]
+"22
+[v _cmd cmd `(v  1 e 1 0 ]
+"32
+[v _dat dat `(v  1 e 1 0 ]
+"42
+[v _show show `(v  1 e 1 0 ]
+"3 D:\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-18 ADC\EX-18_ADC.X\ADC.h
+[v _result result `f  1 e 4 0 ]
+"4
+[v _result1 result1 `[50]uc  1 e 50 0 ]
+"340 C:/Users/wwwvi/.mchp_packs/Microchip/PIC16Fxxx_DFP/1.4.149/xc8\pic\include\proc\pic16f877a.h
+[v _PORTD PORTD `VEuc  1 e 1 @8 ]
+"1152
+[v _ADRESH ADRESH `VEuc  1 e 1 @30 ]
+"1159
+[v _ADCON0 ADCON0 `VEuc  1 e 1 @31 ]
+"1325
+[v _TRISA TRISA `VEuc  1 e 1 @133 ]
+"1375
+[v _TRISB TRISB `VEuc  1 e 1 @134 ]
+"1499
+[v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"2222
+[v _ADRESL ADRESL `VEuc  1 e 1 @158 ]
+"2229
+[v _ADCON1 ADCON1 `VEuc  1 e 1 @159 ]
+"2579
+[v _GO_DONE GO_DONE `VEb  1 e 0 @250 ]
+"2678
+[v _RB0 RB0 `VEb  1 e 0 @48 ]
+"2681
+[v _RB1 RB1 `VEb  1 e 0 @49 ]
+"2684
+[v _RB2 RB2 `VEb  1 e 0 @50 ]
+"358 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\doprnt.c
+[v _dpowers dpowers `DC[5]ui  1 s 10 dpowers ]
+"15 D:\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-18 ADC\EX-18_ADC.X\Ex-18.c
+[v _main main `(i  1 e 2 0 ]
+{
+"26
+} 0
+"12 D:\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-18 ADC\EX-18_ADC.X\LCD.h
+[v _lcd_init lcd_init `(v  1 e 1 0 ]
+{
+"20
+} 0
+"22
+[v _cmd cmd `(v  1 e 1 0 ]
+{
+[v cmd@a a `uc  1 a 1 wreg ]
+[v cmd@a a `uc  1 a 1 wreg ]
+"24
+[v cmd@a a `uc  1 a 1 2 ]
+"30
+} 0
+"16 D:\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-18 ADC\EX-18_ADC.X\ADC.h
+[v _ADC_start ADC_start `(v  1 e 1 0 ]
+{
+"24
+} 0
+"505 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\doprnt.c
+[v _sprintf sprintf `(i  1 e 2 0 ]
+{
+[v sprintf@sp sp `*.4uc  1 a 1 wreg ]
+"514
+[v sprintf@width width `i  1 a 2 12 ]
+"545
+[v sprintf@val val `ui  1 a 2 8 ]
+"512
+[v sprintf@c c `uc  1 a 1 14 ]
+"521
+[v sprintf@prec prec `c  1 a 1 10 ]
+"525
+[v sprintf@flag flag `uc  1 a 1 7 ]
+"507
+[v sprintf@ap ap `[1]*.4v  1 a 1 6 ]
+"505
+[v sprintf@sp sp `*.4uc  1 a 1 wreg ]
+[v sprintf@f f `*.24DCuc  1 p 1 0 ]
+"550
+[v sprintf@sp sp `*.4uc  1 a 1 11 ]
+"1567
+} 0
+"8 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\isdigit.c
+[v _isdigit isdigit `(b  1 e 0 0 ]
+{
+[v isdigit@c c `uc  1 a 1 wreg ]
+[v isdigit@c c `uc  1 a 1 wreg ]
+"14
+[v isdigit@c c `uc  1 a 1 1 ]
+"15
+} 0
+"15 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\Umul16.c
+[v ___wmul __wmul `(ui  1 e 2 0 ]
+{
+"17
+[v ___wmul@product product `ui  1 a 2 4 ]
+"15
+[v ___wmul@multiplier multiplier `ui  1 p 2 0 ]
+[v ___wmul@multiplicand multiplicand `ui  1 p 2 2 ]
+"53
+} 0
+"5 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+{
+"10
+[v ___lwmod@counter counter `uc  1 a 1 11 ]
+"5
+[v ___lwmod@divisor divisor `ui  1 p 2 7 ]
+[v ___lwmod@dividend dividend `ui  1 p 2 9 ]
+"25
+} 0
+"5 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+{
+"10
+[v ___lwdiv@quotient quotient `ui  1 a 2 4 ]
+"11
+[v ___lwdiv@counter counter `uc  1 a 1 6 ]
+"5
+[v ___lwdiv@divisor divisor `ui  1 p 2 0 ]
+[v ___lwdiv@dividend dividend `ui  1 p 2 2 ]
+"30
+} 0
+"42 D:\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-18 ADC\EX-18_ADC.X\LCD.h
+[v _show show `(v  1 e 1 0 ]
+{
+[v show@s s `*.26uc  1 p 2 3 ]
+"47
+} 0
+"32
+[v _dat dat `(v  1 e 1 0 ]
+{
+[v dat@b b `uc  1 a 1 wreg ]
+[v dat@b b `uc  1 a 1 wreg ]
+"34
+[v dat@b b `uc  1 a 1 2 ]
+"40
+} 0
+"10 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\xxtofl.c
+[v ___xxtofl __xxtofl `(d  1 e 4 0 ]
+{
+[v ___xxtofl@sign sign `uc  1 a 1 wreg ]
+"13
+[v ___xxtofl@arg arg `ul  1 a 4 10 ]
+"12
+[v ___xxtofl@exp exp `uc  1 a 1 9 ]
+"10
+[v ___xxtofl@sign sign `uc  1 a 1 wreg ]
+[v ___xxtofl@val val `l  1 p 4 0 ]
+"15
+[v ___xxtofl@sign sign `uc  1 a 1 8 ]
+"44
+} 0
+"43 C:\Program Files\Microchip\xc8\v2.46\pic\sources\c90\common\fltol.c
+[v ___fltol __fltol `(l  1 e 4 0 ]
+{
+"45
+[v ___fltol@exp1 exp1 `uc  1 a 1 9 ]
+[v ___fltol@sign1 sign1 `uc  1 a 1 8 ]
+"43
+[v ___fltol@f1 f1 `d  1 p 4 0 ]
+"70
+} 0
+"8 D:\MATERIALS\Embedded\Programs\02) PIC16F877A Experiments\EX-18 ADC\EX-18_ADC.X\ADC.h
+[v _ADC_init ADC_init `(v  1 e 1 0 ]
+{
+"14
+} 0

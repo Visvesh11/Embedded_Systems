@@ -1,0 +1,1 @@
+-c --cpu ARM7TDMI -g -O0 --apcs=interwork --asm --interleave --asm_dir ".\\lst\\" -I D:\working\software\keiluv4\ARM\RV31\Inc -I D:\working\software\keiluv4\ARM\CMSIS\Include -I D:\working\software\keiluv4\ARM\Inc\Philips -o ".\obj\main.o" --list_dir ".\\lst\\" --list --omf_browse ".\obj\main.crf" --depend ".\obj\main.d" "..\Src\main.c"

@@ -1,0 +1,1 @@
+"..\Src\main.c" -E -c --device DARMP -D__EVAL -O0 --apcs=interwork -I "C:\Keil_v5\ARM\INC\Philips" -o ".\lst\main.i"

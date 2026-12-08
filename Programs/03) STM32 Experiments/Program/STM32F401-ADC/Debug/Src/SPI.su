@@ -1,0 +1,4 @@
+../Src/SPI.c:21:6:GPIOA_INIT	4	static
+../Src/SPI.c:63:6:SPI1_MASTER_INIT	8	static
+../Src/SPI.c:95:6:SPI_MO	16	static
+../Src/SPI.c:106:15:SPI_MI	4	static

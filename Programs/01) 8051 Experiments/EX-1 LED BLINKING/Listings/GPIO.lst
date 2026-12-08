@@ -1,0 +1,51 @@
+C51 COMPILER V9.60.0.0   GPIO                                                              09/25/2023 20:03:10 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE GPIO
+OBJECT MODULE PLACED IN .\Objects\GPIO.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE GPIO.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\GPIO
+                    -.lst) TABS(2) OBJECT(.\Objects\GPIO.obj)
+
+line level    source
+
+   1          #include<reg51.h>
+   2          
+   3          #define led P0
+   4          
+   5          void delay();
+   6          
+   7          int main()
+   8          {
+   9   1        led=0x00;
+  10   1        while(1)
+  11   1        {
+  12   2          led=0xff;
+  13   2          delay();    
+  14   2          led=0x00;
+  15   2          delay();
+  16   2        }
+  17   1      }
+  18          
+  19          void delay()
+  20          {
+  21   1        unsigned int i,j;
+  22   1        for(i=0;i<1000;i++)
+  23   1        for(j=0;j<100;j++);
+  24   1      }
+  25          
+  26          /*  P0 pins       ->    7 6 5 4  3 2 1 0       */
+  27          /*  P0 bits value ->    1 1 1 1  1 1 1 1 = ff  */
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     46    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

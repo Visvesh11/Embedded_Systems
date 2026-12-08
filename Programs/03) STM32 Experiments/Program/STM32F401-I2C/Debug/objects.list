@@ -1,0 +1,8 @@
+"./Src/I2C.o"
+"./Src/LCD16X2.o"
+"./Src/SPI.o"
+"./Src/USART2.o"
+"./Src/main.o"
+"./Src/syscalls.o"
+"./Src/sysmem.o"
+"./Startup/startup_stm32f401retx.o"

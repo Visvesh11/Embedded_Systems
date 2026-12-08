@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\MAIN.obj" 
+TO ".\Objects\EX-14 SERVO MOTOR" 
+PRINT(".\Listings\EX-14 SERVO MOTOR.m51") RAMSIZE(256) 

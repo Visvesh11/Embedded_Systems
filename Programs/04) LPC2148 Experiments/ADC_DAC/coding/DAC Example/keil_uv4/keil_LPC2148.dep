@@ -1,0 +1,4 @@
+Dependencies for Project 'keil', Target 'LPC2148': (DO NOT MODIFY !)
+F (.\Startup.s)(0x4E9C010A)(--cpu ARM7TDMI -g --apcs=interwork -I D:\working\software\keiluv4\ARM\RV31\Inc -I D:\working\software\keiluv4\ARM\CMSIS\Include -I D:\working\software\keiluv4\ARM\Inc\Philips --list ".\lst\Startup.lst" --xref -o ".\obj\Startup.o" --depend ".\obj\Startup.d")
+F (..\Src\main.c)(0x55EBEE2D)(-c --cpu ARM7TDMI -g -O0 --apcs=interwork --asm --interleave --asm_dir ".\\lst\\" -I D:\working\software\keiluv4\ARM\RV31\Inc -I D:\working\software\keiluv4\ARM\CMSIS\Include -I D:\working\software\keiluv4\ARM\Inc\Philips -o ".\obj\main.o" --list_dir ".\\lst\\" --list --omf_browse ".\obj\main.crf" --depend ".\obj\main.d")
+I (D:\working\software\keiluv4\ARM\Inc\Philips\LPC214x.h)(0x530DC47F)

@@ -1,0 +1,10 @@
+20:22:45 **** Incremental Build of configuration Debug for project STM32F401-LED_ADDRESS ****
+make -j20 all 
+arm-none-eabi-size  STM32F401-LED_ADDRESS.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1300	      8	   1568	   2876	    b3c	STM32F401-LED_ADDRESS.elf
+Finished building: default.size.stdout
+ 
+
+20:22:45 Build Finished. 0 errors, 0 warnings. (took 231ms)
+

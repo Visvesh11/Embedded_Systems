@@ -1,0 +1,6 @@
+"./Src/ADC1.o"
+"./Src/USART2.o"
+"./Src/main.o"
+"./Src/syscalls.o"
+"./Src/sysmem.o"
+"./Startup/startup_stm32f446retx.o"

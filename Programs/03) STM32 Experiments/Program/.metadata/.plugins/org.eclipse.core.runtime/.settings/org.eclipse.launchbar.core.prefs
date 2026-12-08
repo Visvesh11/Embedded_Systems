@@ -1,0 +1,12 @@
+LaunchTargetManager/org.eclipse.launchbar.core.launchTargetType.local,Local/arch=x86_64
+LaunchTargetManager/org.eclipse.launchbar.core.launchTargetType.local,Local/name=Local
+LaunchTargetManager/org.eclipse.launchbar.core.launchTargetType.local,Local/os=win32
+configDescList=org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:05_USART2_TX Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:16_USART2_INTERRUPT,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:20_USART2_DMA Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:21_I2C_EEPROM,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:LED_TOG_ADDR Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:LED_TOG_ADDR_STRUCT Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:06_USART2_TX_PRINTF Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:14_TIMER_INPUT_CAPTURE,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:led_hal,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:03_GPIO_OUTPUT_BSRR Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:04_GPIO_INPUT Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:05_UART_TX Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:07_USART2_TX2_Modular Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:09_ADC,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:10_ADC_Continuous_Conversion,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:11_SYS_TICK_TIMER,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:12_TIMER,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:13_TIMER_OUTPUT_COMPARE,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:15_GPIO_INTERRUPT Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:STM32F401-I2C Debug,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:00_LED_TOG_ADDR,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:LED_TOG_ADDR_STRUCT,org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:08_USART2_TX_RX Debug
+eclipse.preferences.version=1
+org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:00_LED_TOG_ADDR/activeLaunchMode=run
+org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:00_LED_TOG_ADDR/activeLaunchTarget=null\:---
+org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:03_GPIO_OUTPUT_BSRR\ Debug/activeLaunchMode=run
+org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:03_GPIO_OUTPUT_BSRR\ Debug/activeLaunchTarget=null\:---
+org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:08_USART2_TX_RX\ Debug/activeLaunchMode=run
+org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:LED_TOG_ADDR\ Debug/activeLaunchMode=run
+org.eclipse.cdt.dsf.gdb.gdbRemotedescriptorType\:LED_TOG_ADDR\ Debug/activeLaunchTarget=null\:---

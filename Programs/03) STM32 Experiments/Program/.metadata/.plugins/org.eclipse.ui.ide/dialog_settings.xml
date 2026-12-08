@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="ExternalProjectImportWizard">
+		<item key="WizardProjectsImportPage.STORE_NESTED_PROJECTS" value="true"/>
+	</section>
+	<section name="SmartImportWizard">
+		<item key="SmartImportRootWizardPage.STORE_HIDE_ALREADY_OPEN" value="false"/>
+		<item key="SmartImportRootWizardPage.STORE_CLOSE_IMPORTED" value="false"/>
+		<item key="SmartImportRootWizardPage.STORE_NESTED_PROJECTS" value="true"/>
+		<item key="SmartImportRootWizardPage.STORE_CONFIGURE_NATURES" value="true"/>
+		<list key="org.eclipse.ui.internal.wizards.datatransfer.SmartImportRootWizardPage.knownSources">
+			<item value="E:\Study Materials\Pumo\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\15_GPIO_INTERRUPT"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-EXTERNAL_INTERRUPT"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\09_ADC"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-ADC"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-ADC\Src"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-TIMER2_DELAY"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-LCD DISPLAY"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-I2C"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-USART2"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-SPI"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-TIMER2_PWM"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-TIMER2_OUTPUT_COMPARE"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-LED_ADDRESS"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-LED_ADDRESS_STRUCTURE"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-LED BLINK"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\STM32F401-TIMER2_INPUT_CAPTURE"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\03_GPIO_OUTPUT_BSRR"/>
+			<item value="D:\MATERIALS\Embedded\Programs\03) STM32 Experiments\Program\00_LED_TOG_ADDR"/>
+		</list>
+	</section>
+</section>

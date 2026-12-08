@@ -1,0 +1,1 @@
+ dist/default/production/doprnt.d  dist/default/production/doprnt.p1:  C:/Program\ Files/Microchip/xc8/v2.46/pic/sources/c90/common/doprnt.c C:/Users/wwwvi/.mchp_packs/Microchip/PIC16Fxxx_DFP/1.4.149/xc8/pic/include/language_support.h

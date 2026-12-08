@@ -1,0 +1,1 @@
+--cpu ARM7TDMI -g --apcs=interwork -I D:\working\software\keiluv4\ARM\RV31\Inc -I D:\working\software\keiluv4\ARM\CMSIS\Include -I D:\working\software\keiluv4\ARM\Inc\Philips --list ".\lst\Startup.lst" --xref -o ".\obj\Startup.o" --depend ".\obj\Startup.d" "Startup.s"

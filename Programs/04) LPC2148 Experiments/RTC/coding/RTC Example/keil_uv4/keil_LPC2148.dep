@@ -1,0 +1,3 @@
+Dependencies for Project 'keil', Target 'LPC2148': (DO NOT MODIFY !)
+F (.\Startup.s)(0x4E9C010A)(--device DARMP --pd "__EVAL SETA 1" -g --apcs=interwork -I "C:\Keil_v5\ARM\INC\Philips" --list ".\lst\Startup.lst" --xref -o ".\obj\Startup.o")
+F (..\Src\RTC_main.c)(0x56018272)(-c --device DARMP -D__EVAL -g -O0 --apcs=interwork -I..\Src -I..\..\Drivers\inc -I "C:\Keil_v5\ARM\INC\Philips" -o ".\obj\rtc_main.o" --omf_browse ".\obj\rtc_main.crf" --depend ".\obj\rtc_main.d")

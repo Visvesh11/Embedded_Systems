@@ -1,0 +1,59 @@
+#include"LCD16X2.h"
+
+void LCD_INIT()
+{
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOBEN;
+
+	GPIOB->MODER |= ((GPIO_MODER_MODE0_0)||(GPIO_MODER_MODE1_0)||(GPIO_MODER_MODE2_0));
+	GPIOA->MODER |= ((GPIO_MODER_MODE3_0)||(GPIO_MODER_MODE4_0)||(GPIO_MODER_MODE5_0)||(GPIO_MODER_MODE6_0)||(GPIO_MODER_MODE7_0)||(GPIO_MODER_MODE8_0)||(GPIO_MODER_MODE9_0)||(GPIO_MODER_MODE10_0));
+
+	GPIOA->OTYPER |= 0X00UL;
+	GPIOB->OTYPER |= 0X00UL;
+
+	GPIOA->PUPDR |= 0X2AAAA0UL;
+	GPIOB->PUPDR |= 0X2AUL;
+
+	GPIOA->ODR |= 0X00UL;
+	GPIOB->ODR |= 0X00UL;
+
+	LCD_COMMAND(0X38);
+	LCD_COMMAND(0X01);
+	LCD_COMMAND(0X0C);
+	LCD_COMMAND(0X80);
+}
+
+void LCD_COMMAND(uint8_t cmd)
+{
+	GPIOA->ODR = cmd<<3;
+	GPIOB->ODR &= ~RS;
+	GPIOB->ODR &= ~RW;
+	GPIOB->ODR |= EN;
+	DELAY(10);
+	GPIOB->ODR &= ~EN;
+}
+
+void LCD_DATA(char data)
+{
+	GPIOA->ODR = data<<3;
+	GPIOB->ODR |= RS;
+	GPIOB->ODR &= ~RW;
+	GPIOB->ODR |= EN;
+	DELAY(10);
+	GPIOB->ODR &= ~EN;
+}
+
+void LCD_PRINT(char *print)
+{
+	while(*print)
+	{
+		LCD_DATA(*print++);
+	}
+}
+
+void DELAY(uint32_t ms)
+{
+	uint32_t i,j;
+	for(i=0; i<ms; i++)
+		for(j=0; j<16000; j++);
+}

@@ -1,0 +1,10 @@
+18:14:30 **** Incremental Build of configuration Debug for project STM32F401-TIMER2_PWM ****
+make -j20 all 
+arm-none-eabi-size  STM32F401-TIMER2_PWM.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1032	      8	   1568	   2608	    a30	STM32F401-TIMER2_PWM.elf
+Finished building: default.size.stdout
+ 
+
+18:14:30 Build Finished. 0 errors, 0 warnings. (took 227ms)
+

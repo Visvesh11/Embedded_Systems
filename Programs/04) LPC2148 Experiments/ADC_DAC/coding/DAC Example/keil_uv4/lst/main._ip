@@ -1,0 +1,1 @@
+"..\Src\main.c" -E -c --cpu ARM7TDMI -O0 --apcs=interwork -I D:\working\software\keiluv4\ARM\RV31\Inc -I D:\working\software\keiluv4\ARM\CMSIS\Include -I D:\working\software\keiluv4\ARM\Inc\Philips -o ".\lst\main.i" --list_dir ".\\lst\\" --list

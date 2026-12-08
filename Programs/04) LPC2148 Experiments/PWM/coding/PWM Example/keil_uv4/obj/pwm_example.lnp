@@ -1,0 +1,4 @@
+--device DARMP ".\obj\startup.o" ".\obj\main.o" --strict --scatter ".\obj\pwm_example.sct" 
+--autoat --summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\lst\pwm_example.map" -o ".\obj\pwm_example.axf"

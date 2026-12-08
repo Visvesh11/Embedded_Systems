@@ -1,0 +1,93 @@
+C51 COMPILER V9.60.0.0   MAIN                                                              08/02/2024 10:41:45 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\MAIN.obj
+COMPILER INVOKED BY: C:\Users\wwwvi\AppData\Local\Keil_v5\C51\BIN\C51.EXE MAIN.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEX
+                    -TEND PRINT(.\Listings\MAIN.lst) TABS(2) OBJECT(.\Objects\MAIN.obj)
+
+line level    source
+
+   1          #include<reg51.h>
+   2          #include<LCD.h>
+   3          
+   4          void ser_int();
+   5          unsigned char rx();
+   6          void tx(unsigned char a);
+   7          void show_tx(char *s);
+   8          void delay(unsigned int time);
+   9          
+  10          int main()
+  11          {
+  12   1        unsigned char get;
+  13   1        lcd_init();
+  14   1        ser_int();
+  15   1        send_cmd(0x80);
+  16   1        show_dat("Hello Welcome");
+  17   1        while(1)
+  18   1        {
+  19   2          get=rx();
+  20   2          //tx(get);
+  21   2          send_dat(get);
+  22   2          if(get=='0')
+  23   2            send_cmd(0xc0);
+  24   2          if(get=='1')
+  25   2            send_cmd(0x01);
+  26   2          if(get=='2')
+  27   2            send_cmd(0x80);
+  28   2        }
+  29   1      }
+  30          
+  31          void ser_int()
+  32          {
+  33   1          SCON=0x50; //0101 0000
+  34   1          TMOD=0x20; //0010 0000
+  35   1          TH1=TL1=0xFD;
+  36   1          TR1=1;
+  37   1      }
+  38          
+  39          unsigned char rx()
+  40          {
+  41   1          while(RI==0);
+  42   1          RI=0;
+  43   1          return SBUF;
+  44   1      }
+  45          
+  46          void tx(unsigned char a)
+  47          {
+  48   1          SBUF=a;
+  49   1          while(TI==0);
+  50   1          TI=0;
+  51   1      }
+  52          
+  53          void show_tx(char *s)
+  54            {
+C51 COMPILER V9.60.0.0   MAIN                                                              08/02/2024 10:41:45 PAGE 2   
+
+  55   1          while(*s)
+  56   1          {
+  57   2            tx(*s++);
+  58   2            delay(10);
+  59   2          }
+  60   1        }
+  61          
+  62          void delay(unsigned int time)
+  63            {
+  64   1          int i,j;
+  65   1          for(i=0;i<time;i++)
+  66   1          for(j=0;j<100;j++);
+  67   1        }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    294    ----
+   CONSTANT SIZE    =     14    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       7
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

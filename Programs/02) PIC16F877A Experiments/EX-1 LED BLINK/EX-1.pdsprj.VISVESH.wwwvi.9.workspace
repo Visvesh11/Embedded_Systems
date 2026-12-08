@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes'?>
+<WORKSPACE>
+ <FRAME activeWindow="0">
+  <PLACEMENT>01d9d0cb00030000fffffffffffffff700000780000003fc000000000000001d0000077f000003fb00000000020000000780000000000000001d0000077f000003fb</PLACEMENT>
+  <WINDOW index="0" module="PROJNOTES" type="default"/>
+ </FRAME>
+ <MODULE name="ISIS">
+  <editor flipped="0" metric="0" gridminor="0" gridmode="0" snap="0" snaprange="0" scale="10" zoom="10" gridmajor="0" xcursor="0" orgmode="0" snapidx="2">
+   <centre y="0" x="0"/>
+   <origin y="0" x="0"/>
+   <world y2="1" x1="-1" x2="1" y1="-1"/>
+  </editor>
+ </MODULE>
+</WORKSPACE>

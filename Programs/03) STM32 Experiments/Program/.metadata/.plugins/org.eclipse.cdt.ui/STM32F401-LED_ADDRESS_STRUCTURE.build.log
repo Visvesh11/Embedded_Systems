@@ -1,0 +1,10 @@
+16:44:49 **** Incremental Build of configuration Debug for project STM32F401-LED_ADDRESS_STRUCTURE ****
+make -j20 all 
+arm-none-eabi-size  STM32F401-LED_ADDRESS_STRUCTURE.elf 
+   text	   data	    bss	    dec	    hex	filename
+    740	      8	   1568	   2316	    90c	STM32F401-LED_ADDRESS_STRUCTURE.elf
+Finished building: default.size.stdout
+ 
+
+16:44:49 Build Finished. 0 errors, 0 warnings. (took 215ms)
+

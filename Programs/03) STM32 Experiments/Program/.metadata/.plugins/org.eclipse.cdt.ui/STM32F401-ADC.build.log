@@ -1,0 +1,10 @@
+18:26:00 **** Incremental Build of configuration Debug for project STM32F401-ADC ****
+make -j20 all 
+arm-none-eabi-size  STM32F401-ADC.elf 
+   text	   data	    bss	    dec	    hex	filename
+   3964	     88	   1896	   5948	   173c	STM32F401-ADC.elf
+Finished building: default.size.stdout
+ 
+
+18:26:01 Build Finished. 0 errors, 0 warnings. (took 237ms)
+

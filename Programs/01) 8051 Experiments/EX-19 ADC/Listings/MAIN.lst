@@ -1,0 +1,113 @@
+C51 COMPILER V9.60.0.0   MAIN                                                              12/28/2023 12:12:04 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\MAIN.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE MAIN.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\MAIN
+                    -.lst) TABS(2) OBJECT(.\Objects\MAIN.obj)
+
+line level    source
+
+   1          #include<reg51.h>
+   2          #define led P2
+   3          sfr16 DPTR=0x82;
+   4          sbit trig=P3^5;
+   5          sbit echo=P3^2;
+   6          unsigned int range=0;
+   7          
+   8          void ser_int();
+   9          void tx(unsigned char a);
+  10          void show_tx(unsigned char *s);
+  11          void send_pulse();
+  12          void delay();
+  13          
+  14          void ser_int()
+  15          {
+  16   1          SCON=0x50;
+  17   1          TMOD=0x29;
+  18   1          TH0=TL0=0;
+  19   1          TR0=1;
+  20   1          TH1=0xFD;
+  21   1          TR1=1;
+  22   1      }
+  23          
+  24          void tx(unsigned char a)
+  25          {
+  26   1          SBUF=a;
+  27   1          while(TI==0);
+  28   1          TI=0;
+  29   1      }
+  30          
+  31          void show_tx(unsigned char *s)
+  32            {
+  33   1          while(*s)
+  34   1          {
+  35   2            tx(*s++);
+  36   2          }
+  37   1        }
+  38          
+  39          void send_pulse() 
+  40          {
+  41   1        int i;
+  42   1        TH0=0x00;TL0=0x00; 
+  43   1        trig=1;
+  44   1        for(i=0;i<9;i++);
+  45   1        trig=0;
+  46   1      }
+  47          
+  48          void delay()
+  49          {
+  50   1        int i,j;
+  51   1        for(i=0;i<1000;i++)
+  52   1        for(j=0;j<100;j++);
+  53   1      }
+  54          
+C51 COMPILER V9.60.0.0   MAIN                                                              12/28/2023 12:12:04 PAGE 2   
+
+  55          unsigned char ultrasonic()
+  56          {
+  57   1        unsigned char get;
+  58   1        send_pulse();
+  59   1        while(!echo);
+  60   1        while(echo);
+  61   1        DPTR=(TH0<<8)|TL0;
+  62   1        TH0=TL0=0xff;
+  63   1        if(DPTR<38000)
+  64   1          get=DPTR/59;
+  65   1        else
+  66   1          get=0;
+  67   1        return get;
+  68   1      }
+  69          
+  70          void main()
+  71          {
+  72   1        ser_int();
+  73   1        show_tx("DISTANCE ");
+  74   1        P3|=(1<<2);
+  75   1        while(1) {
+  76   2          range=ultrasonic();
+  77   2          if(range>20)
+  78   2          {
+  79   3            led=0xff;
+  80   3          }
+  81   2          tx((range/100)+48);
+  82   2          tx(((range%100)/10)+48);
+  83   2          tx(((range%100)%10)+48);
+  84   2          show_tx("cm");
+  85   2          delay();
+  86   2        }
+  87   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    306    ----
+   CONSTANT SIZE    =     13    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      2       4
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

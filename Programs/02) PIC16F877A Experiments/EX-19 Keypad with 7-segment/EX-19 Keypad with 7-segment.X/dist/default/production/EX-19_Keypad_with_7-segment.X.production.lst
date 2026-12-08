@@ -1,0 +1,2174 @@
+
+
+Microchip MPLAB XC8 Assembler V2.45 build 20230818022343 
+                                                                                               Mon Mar 18 12:17:56 2024
+
+Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1 
+     1                           	processor	16F877A
+     2                           	pagewidth 120
+     3                           	opt	flic
+     4                           	psect	idataBANK0,global,class=CODE,delta=2,noexec
+     5                           	psect	cinit,global,class=CODE,merge=1,delta=2
+     6                           	psect	dataBANK0,global,class=BANK0,space=1,delta=1,noexec
+     7                           	psect	inittext,global,class=CODE,delta=2
+     8                           	psect	cstackCOMMON,global,class=COMMON,space=1,delta=1,noexec
+     9                           	psect	maintext,global,class=CODE,split=1,delta=2
+    10                           	psect	text1,local,class=CODE,merge=1,delta=2
+    11                           	psect	text2,local,class=CODE,merge=1,delta=2
+    12                           	psect	text3,local,class=CODE,merge=1,delta=2
+    13                           	psect	text4,local,class=CODE,merge=1,delta=2
+    14                           	psect	text5,local,class=CODE,merge=1,delta=2
+    15                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=2,noexec
+    16                           	dabs	1,0x7E,2
+    17     0000                     
+    18                           ; Generated 18/08/2023 GMT
+    19                           ; 
+    20                           ; Copyright © 2023, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    21                           ; All rights reserved.
+    22                           ; 
+    23                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    24                           ; 
+    25                           ; Redistribution and use in source and binary forms, with or without modification, are
+    26                           ; permitted provided that the following conditions are met:
+    27                           ; 
+    28                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    29                           ;        conditions and the following disclaimer.
+    30                           ; 
+    31                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    32                           ;        of conditions and the following disclaimer in the documentation and/or other
+    33                           ;        materials provided with the distribution. Publication is not required when
+    34                           ;        this file is used in an embedded application.
+    35                           ; 
+    36                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    37                           ;        software without specific prior written permission.
+    38                           ; 
+    39                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    40                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    41                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    42                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    43                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    44                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    45                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    46                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    47                           ; 
+    48                           ; 
+    49                           ; Code-generator required, PIC16F877A Definitions
+    50                           ; 
+    51                           ; SFR Addresses
+    52     0000                     	;# 
+    53     0001                     	;# 
+    54     0002                     	;# 
+    55     0003                     	;# 
+    56     0004                     	;# 
+    57     0005                     	;# 
+    58     0006                     	;# 
+    59     0007                     	;# 
+    60     0008                     	;# 
+    61     0009                     	;# 
+    62     000A                     	;# 
+    63     000B                     	;# 
+    64     000C                     	;# 
+    65     000D                     	;# 
+    66     000E                     	;# 
+    67     000E                     	;# 
+    68     000F                     	;# 
+    69     0010                     	;# 
+    70     0011                     	;# 
+    71     0012                     	;# 
+    72     0013                     	;# 
+    73     0014                     	;# 
+    74     0015                     	;# 
+    75     0015                     	;# 
+    76     0016                     	;# 
+    77     0017                     	;# 
+    78     0018                     	;# 
+    79     0019                     	;# 
+    80     001A                     	;# 
+    81     001B                     	;# 
+    82     001B                     	;# 
+    83     001C                     	;# 
+    84     001D                     	;# 
+    85     001E                     	;# 
+    86     001F                     	;# 
+    87     0081                     	;# 
+    88     0085                     	;# 
+    89     0086                     	;# 
+    90     0087                     	;# 
+    91     0088                     	;# 
+    92     0089                     	;# 
+    93     008C                     	;# 
+    94     008D                     	;# 
+    95     008E                     	;# 
+    96     0091                     	;# 
+    97     0092                     	;# 
+    98     0093                     	;# 
+    99     0094                     	;# 
+   100     0098                     	;# 
+   101     0099                     	;# 
+   102     009C                     	;# 
+   103     009D                     	;# 
+   104     009E                     	;# 
+   105     009F                     	;# 
+   106     010C                     	;# 
+   107     010D                     	;# 
+   108     010E                     	;# 
+   109     010F                     	;# 
+   110     018C                     	;# 
+   111     018D                     	;# 
+   112     0000                     	;# 
+   113     0001                     	;# 
+   114     0002                     	;# 
+   115     0003                     	;# 
+   116     0004                     	;# 
+   117     0005                     	;# 
+   118     0006                     	;# 
+   119     0007                     	;# 
+   120     0008                     	;# 
+   121     0009                     	;# 
+   122     000A                     	;# 
+   123     000B                     	;# 
+   124     000C                     	;# 
+   125     000D                     	;# 
+   126     000E                     	;# 
+   127     000E                     	;# 
+   128     000F                     	;# 
+   129     0010                     	;# 
+   130     0011                     	;# 
+   131     0012                     	;# 
+   132     0013                     	;# 
+   133     0014                     	;# 
+   134     0015                     	;# 
+   135     0015                     	;# 
+   136     0016                     	;# 
+   137     0017                     	;# 
+   138     0018                     	;# 
+   139     0019                     	;# 
+   140     001A                     	;# 
+   141     001B                     	;# 
+   142     001B                     	;# 
+   143     001C                     	;# 
+   144     001D                     	;# 
+   145     001E                     	;# 
+   146     001F                     	;# 
+   147     0081                     	;# 
+   148     0085                     	;# 
+   149     0086                     	;# 
+   150     0087                     	;# 
+   151     0088                     	;# 
+   152     0089                     	;# 
+   153     008C                     	;# 
+   154     008D                     	;# 
+   155     008E                     	;# 
+   156     0091                     	;# 
+   157     0092                     	;# 
+   158     0093                     	;# 
+   159     0094                     	;# 
+   160     0098                     	;# 
+   161     0099                     	;# 
+   162     009C                     	;# 
+   163     009D                     	;# 
+   164     009E                     	;# 
+   165     009F                     	;# 
+   166     010C                     	;# 
+   167     010D                     	;# 
+   168     010E                     	;# 
+   169     010F                     	;# 
+   170     018C                     	;# 
+   171     018D                     	;# 
+   172                           
+   173                           	psect	idataBANK0
+   174     0482                     __pidataBANK0:
+   175                           
+   176                           ;initializer for _cc
+   177     0482  34F7               	retlw	247
+   178     0483  34C1               	retlw	193
+   179     0484  34BB               	retlw	187
+   180     0485  34EB               	retlw	235
+   181     0486  34CD               	retlw	205
+   182     0487  34EE               	retlw	238
+   183     0488  34FE               	retlw	254
+   184     0489  34C3               	retlw	195
+   185     048A  34FF               	retlw	255
+   186     048B  34EF               	retlw	239
+   187     048C  3400               	retlw	0
+   188     048D  3400               	retlw	0
+   189     048E  3400               	retlw	0
+   190     048F  3400               	retlw	0
+   191     0490  3400               	retlw	0
+   192     0491  3400               	retlw	0
+   193                           
+   194                           ;initializer for _ca
+   195     0492  3408               	retlw	8
+   196     0493  343E               	retlw	62
+   197     0494  3444               	retlw	68
+   198     0495  3414               	retlw	20
+   199     0496  3432               	retlw	50
+   200     0497  3411               	retlw	17
+   201     0498  3401               	retlw	1
+   202     0499  343C               	retlw	60
+   203     049A  3400               	retlw	0
+   204     049B  3410               	retlw	16
+   205     049C  3400               	retlw	0
+   206     049D  3400               	retlw	0
+   207     049E  3400               	retlw	0
+   208     049F  3400               	retlw	0
+   209     04A0  3400               	retlw	0
+   210     04A1  3400               	retlw	0
+   211     0008                     _PORTD	set	8
+   212     0030                     _RB0	set	48
+   213     0033                     _RB3	set	51
+   214     0032                     _RB2	set	50
+   215     0031                     _RB1	set	49
+   216     0037                     _RB7	set	55
+   217     0036                     _RB6	set	54
+   218     0035                     _RB5	set	53
+   219     0034                     _RB4	set	52
+   220     0081                     _OPTION_REG	set	129
+   221     0086                     _TRISB	set	134
+   222     0088                     _TRISD	set	136
+   223                           
+   224                           	psect	cinit
+   225     07EE                     start_initialization:	
+   226                           ; #config settings
+   227                           
+   228     07EE                     __initialization:
+   229                           
+   230                           ; Initialize objects allocated to BANK0
+   231     07EE  1383               	bcf	3,7	;select IRP bank0
+   232     07EF  3040               	movlw	low (__pdataBANK0+32)
+   233     07F0  00FD               	movwf	btemp+-1
+   234     07F1  3004               	movlw	high __pidataBANK0
+   235     07F2  00FE               	movwf	btemp
+   236     07F3  3082               	movlw	low __pidataBANK0
+   237     07F4  00FF               	movwf	btemp+1
+   238     07F5  3020               	movlw	low __pdataBANK0
+   239     07F6  0084               	movwf	4
+   240     07F7  120A  118A  2459  120A  118A  	fcall	init_ram0
+   241     07FC                     end_of_initialization:	
+   242                           ;End of C runtime variable initialization code
+   243                           
+   244     07FC                     __end_of__initialization:
+   245     07FC  0183               	clrf	3
+   246     07FD  120A  118A  2C49   	ljmp	_main	;jump to C main() function
+   247                           
+   248                           	psect	dataBANK0
+   249     0020                     __pdataBANK0:
+   250     0020                     _cc:
+   251     0020                     	ds	16
+   252     0030                     _ca:
+   253     0030                     	ds	16
+   254                           
+   255                           	psect	inittext
+   256     0455                     init_fetch0:	
+   257                           ;	Called with low address in FSR and high address in W
+   258                           
+   259     0455  087E               	movf	btemp,w
+   260     0456  008A               	movwf	10
+   261     0457  087F               	movf	btemp+1,w
+   262     0458  0082               	movwf	2
+   263     0459                     init_ram0:	
+   264                           ;Called with:
+   265                           ;	high address of idata address in btemp 
+   266                           ;	low address of idata address in btemp+1 
+   267                           ;	low address of data in FSR
+   268                           ;	high address + 1 of data in btemp-1
+   269                           
+   270     0459  120A  118A  2455  120A  118A  	fcall	init_fetch0
+   271     045E  0080               	movwf	0
+   272     045F  0A84               	incf	4,f
+   273     0460  0804               	movf	4,w
+   274     0461  067D               	xorwf	btemp+-1,w
+   275     0462  1903               	btfsc	3,2
+   276     0463  3400               	retlw	0
+   277     0464  0AFF               	incf	btemp+1,f
+   278     0465  1903               	btfsc	3,2
+   279     0466  0AFE               	incf	btemp,f
+   280     0467  2C59               	goto	init_ram0
+   281                           
+   282                           	psect	cstackCOMMON
+   283     0070                     __pcstackCOMMON:
+   284     0070                     ?_row1:
+   285     0070                     ??_row1:	
+   286                           ; 1 bytes @ 0x0
+   287                           
+   288     0070                     ?_row2:	
+   289                           ; 1 bytes @ 0x0
+   290                           
+   291     0070                     ??_row2:	
+   292                           ; 1 bytes @ 0x0
+   293                           
+   294     0070                     ?_row3:	
+   295                           ; 1 bytes @ 0x0
+   296                           
+   297     0070                     ??_row3:	
+   298                           ; 1 bytes @ 0x0
+   299                           
+   300     0070                     ?_row4:	
+   301                           ; 1 bytes @ 0x0
+   302                           
+   303     0070                     ??_row4:	
+   304                           ; 1 bytes @ 0x0
+   305                           
+   306     0070                     ?_keypad:	
+   307                           ; 1 bytes @ 0x0
+   308                           
+   309     0070                     ?_main:	
+   310                           ; 1 bytes @ 0x0
+   311                           
+   312                           
+   313                           ; 2 bytes @ 0x0
+   314     0070                     	ds	1
+   315     0071                     ??_keypad:
+   316     0071                     ??_main:	
+   317                           ; 1 bytes @ 0x1
+   318                           
+   319                           
+   320                           	psect	maintext
+   321     0449                     __pmaintext:	
+   322                           ; 1 bytes @ 0x1
+   323 ;;
+   324 ;;Main: autosize = 0, tempsize = 0, incstack = 0, save=0
+   325 ;;
+   326 ;; *************** function _main *****************
+   327 ;; Defined at:
+   328 ;;		line 22 in file "newmain.c"
+   329 ;; Parameters:    Size  Location     Type
+   330 ;;		None
+   331 ;; Auto vars:     Size  Location     Type
+   332 ;;		None
+   333 ;; Return value:  Size  Location     Type
+   334 ;;                  2  143[None  ] int 
+   335 ;; Registers used:
+   336 ;;		wreg, status,2, status,0, pclath, cstack
+   337 ;; Tracked objects:
+   338 ;;		On entry : B00/0
+   339 ;;		On exit  : 0/0
+   340 ;;		Unchanged: 0/0
+   341 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   342 ;;      Params:         0       0       0       0       0
+   343 ;;      Locals:         0       0       0       0       0
+   344 ;;      Temps:          0       0       0       0       0
+   345 ;;      Totals:         0       0       0       0       0
+   346 ;;Total ram usage:        0 bytes
+   347 ;; Hardware stack levels required when called: 2
+   348 ;; This function calls:
+   349 ;;		_keypad
+   350 ;; This function is called by:
+   351 ;;		Startup code after reset
+   352 ;; This function uses a non-reentrant model
+   353 ;;
+   354                           
+   355     0449                     _main:	
+   356                           ;psect for function _main
+   357                           
+   358     0449                     l883:	
+   359                           ;incstack = 0
+   360                           ; Regs used in _main: [wreg+status,2+status,0+pclath+cstack]
+   361                           
+   362                           
+   363                           ;newmain.c: 24: TRISD = 0X00;
+   364     0449  1683               	bsf	3,5	;RP0=1, select bank1
+   365     044A  1303               	bcf	3,6	;RP1=0, select bank1
+   366     044B  0188               	clrf	8	;volatile
+   367     044C                     l885:
+   368                           
+   369                           ;newmain.c: 26: {;newmain.c: 27: keypad();
+   370     044C  120A  118A  2468  120A  118A  	fcall	_keypad
+   371     0451  2C4C               	goto	l885
+   372     0452  120A  118A  2800   	ljmp	start
+   373     0455                     __end_of_main:
+   374                           
+   375                           	psect	text1
+   376     0468                     __ptext1:	
+   377 ;; *************** function _keypad *****************
+   378 ;; Defined at:
+   379 ;;		line 18 in file "KEYPAD.h"
+   380 ;; Parameters:    Size  Location     Type
+   381 ;;		None
+   382 ;; Auto vars:     Size  Location     Type
+   383 ;;		None
+   384 ;; Return value:  Size  Location     Type
+   385 ;;                  1    wreg      void 
+   386 ;; Registers used:
+   387 ;;		wreg, status,2, status,0, pclath, cstack
+   388 ;; Tracked objects:
+   389 ;;		On entry : 0/0
+   390 ;;		On exit  : 0/0
+   391 ;;		Unchanged: 0/0
+   392 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   393 ;;      Params:         0       0       0       0       0
+   394 ;;      Locals:         0       0       0       0       0
+   395 ;;      Temps:          0       0       0       0       0
+   396 ;;      Totals:         0       0       0       0       0
+   397 ;;Total ram usage:        0 bytes
+   398 ;; Hardware stack levels used: 1
+   399 ;; Hardware stack levels required when called: 1
+   400 ;; This function calls:
+   401 ;;		_row1
+   402 ;;		_row2
+   403 ;;		_row3
+   404 ;;		_row4
+   405 ;; This function is called by:
+   406 ;;		_main
+   407 ;; This function uses a non-reentrant model
+   408 ;;
+   409                           
+   410     0468                     _keypad:	
+   411                           ;psect for function _keypad
+   412                           
+   413     0468                     l843:	
+   414                           ;incstack = 0
+   415                           ; Regs used in _keypad: [wreg+status,2+status,0+pclath+cstack]
+   416                           
+   417                           
+   418                           ;KEYPAD.h: 20: TRISB=0XF0;
+   419     0468  30F0               	movlw	240
+   420     0469  1683               	bsf	3,5	;RP0=1, select bank1
+   421     046A  1303               	bcf	3,6	;RP1=0, select bank1
+   422     046B  0086               	movwf	6	;volatile
+   423     046C                     l845:
+   424                           
+   425                           ;KEYPAD.h: 21: OPTION_REG=0X00;
+   426     046C  0181               	clrf	1	;volatile
+   427     046D                     l847:
+   428                           
+   429                           ;KEYPAD.h: 22: row1();
+   430     046D  120A  118A  24A2  120A  118A  	fcall	_row1
+   431     0472                     l849:
+   432                           
+   433                           ;KEYPAD.h: 23: row2();
+   434     0472  120A  118A  2575  120A  118A  	fcall	_row2
+   435     0477                     l851:
+   436                           
+   437                           ;KEYPAD.h: 24: row3();
+   438     0477  120A  118A  2648  120A  118A  	fcall	_row3
+   439     047C                     l853:
+   440                           
+   441                           ;KEYPAD.h: 25: row4();
+   442     047C  120A  118A  271B  120A  118A  	fcall	_row4
+   443     0481                     l51:
+   444     0481  0008               	return
+   445     0482                     __end_of_keypad:
+   446                           
+   447                           	psect	text2
+   448     071B                     __ptext2:	
+   449 ;; *************** function _row4 *****************
+   450 ;; Defined at:
+   451 ;;		line 61 in file "KEYPAD.h"
+   452 ;; Parameters:    Size  Location     Type
+   453 ;;		None
+   454 ;; Auto vars:     Size  Location     Type
+   455 ;;		None
+   456 ;; Return value:  Size  Location     Type
+   457 ;;                  1    wreg      void 
+   458 ;; Registers used:
+   459 ;;		wreg
+   460 ;; Tracked objects:
+   461 ;;		On entry : 0/0
+   462 ;;		On exit  : 0/0
+   463 ;;		Unchanged: 0/0
+   464 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   465 ;;      Params:         0       0       0       0       0
+   466 ;;      Locals:         0       0       0       0       0
+   467 ;;      Temps:          1       0       0       0       0
+   468 ;;      Totals:         1       0       0       0       0
+   469 ;;Total ram usage:        1 bytes
+   470 ;; Hardware stack levels used: 1
+   471 ;; This function calls:
+   472 ;;		Nothing
+   473 ;; This function is called by:
+   474 ;;		_keypad
+   475 ;; This function uses a non-reentrant model
+   476 ;;
+   477                           
+   478     071B                     _row4:	
+   479                           ;psect for function _row4
+   480                           
+   481     071B                     l817:	
+   482                           ;incstack = 0
+   483                           ; Regs used in _row4: [wreg]
+   484                           
+   485                           
+   486                           ;KEYPAD.h: 63: RB4=RB5=RB6=RB7=1;
+   487     071B  1283               	bcf	3,5	;RP0=0, select bank0
+   488     071C  1303               	bcf	3,6	;RP1=0, select bank0
+   489     071D  1786               	bsf	6,7	;volatile
+   490     071E  1B86               	btfsc	6,7	;volatile
+   491     071F  2F21               	goto	u941
+   492     0720  2F25               	goto	u940
+   493     0721                     u941:
+   494     0721  1283               	bcf	3,5	;RP0=0, select bank0
+   495     0722  1303               	bcf	3,6	;RP1=0, select bank0
+   496     0723  1706               	bsf	6,6	;volatile
+   497     0724  2F28               	goto	u954
+   498     0725                     u940:
+   499     0725  1283               	bcf	3,5	;RP0=0, select bank0
+   500     0726  1303               	bcf	3,6	;RP1=0, select bank0
+   501     0727  1306               	bcf	6,6	;volatile
+   502     0728                     u954:
+   503     0728  1B06               	btfsc	6,6	;volatile
+   504     0729  2F2B               	goto	u951
+   505     072A  2F2F               	goto	u950
+   506     072B                     u951:
+   507     072B  1283               	bcf	3,5	;RP0=0, select bank0
+   508     072C  1303               	bcf	3,6	;RP1=0, select bank0
+   509     072D  1686               	bsf	6,5	;volatile
+   510     072E  2F32               	goto	u964
+   511     072F                     u950:
+   512     072F  1283               	bcf	3,5	;RP0=0, select bank0
+   513     0730  1303               	bcf	3,6	;RP1=0, select bank0
+   514     0731  1286               	bcf	6,5	;volatile
+   515     0732                     u964:
+   516     0732  1A86               	btfsc	6,5	;volatile
+   517     0733  2F35               	goto	u961
+   518     0734  2F39               	goto	u960
+   519     0735                     u961:
+   520     0735  1283               	bcf	3,5	;RP0=0, select bank0
+   521     0736  1303               	bcf	3,6	;RP1=0, select bank0
+   522     0737  1606               	bsf	6,4	;volatile
+   523     0738  2F3C               	goto	u974
+   524     0739                     u960:
+   525     0739  1283               	bcf	3,5	;RP0=0, select bank0
+   526     073A  1303               	bcf	3,6	;RP1=0, select bank0
+   527     073B  1206               	bcf	6,4	;volatile
+   528     073C                     u974:
+   529                           
+   530                           ;KEYPAD.h: 64: RB0=RB1=RB2=1;
+   531     073C  1506               	bsf	6,2	;volatile
+   532     073D  1906               	btfsc	6,2	;volatile
+   533     073E  2F40               	goto	u981
+   534     073F  2F44               	goto	u980
+   535     0740                     u981:
+   536     0740  1283               	bcf	3,5	;RP0=0, select bank0
+   537     0741  1303               	bcf	3,6	;RP1=0, select bank0
+   538     0742  1486               	bsf	6,1	;volatile
+   539     0743  2F47               	goto	u994
+   540     0744                     u980:
+   541     0744  1283               	bcf	3,5	;RP0=0, select bank0
+   542     0745  1303               	bcf	3,6	;RP1=0, select bank0
+   543     0746  1086               	bcf	6,1	;volatile
+   544     0747                     u994:
+   545     0747  1886               	btfsc	6,1	;volatile
+   546     0748  2F4A               	goto	u991
+   547     0749  2F4E               	goto	u990
+   548     074A                     u991:
+   549     074A  1283               	bcf	3,5	;RP0=0, select bank0
+   550     074B  1303               	bcf	3,6	;RP1=0, select bank0
+   551     074C  1406               	bsf	6,0	;volatile
+   552     074D  2F51               	goto	u1004
+   553     074E                     u990:
+   554     074E  1283               	bcf	3,5	;RP0=0, select bank0
+   555     074F  1303               	bcf	3,6	;RP1=0, select bank0
+   556     0750  1006               	bcf	6,0	;volatile
+   557     0751                     u1004:
+   558                           
+   559                           ;KEYPAD.h: 65: RB3=0;
+   560     0751  1186               	bcf	6,3	;volatile
+   561     0752                     l819:
+   562                           
+   563                           ;KEYPAD.h: 66: if(RB4==RB3) { PORTD = ca[13] ; while(RB4==RB3); }
+   564     0752  1986               	btfsc	6,3	;volatile
+   565     0753  2F55               	goto	u1011
+   566     0754  2F57               	goto	u1010
+   567     0755                     u1011:
+   568     0755  3001               	movlw	1
+   569     0756  2F58               	goto	u1012
+   570     0757                     u1010:
+   571     0757  3000               	movlw	0
+   572     0758                     u1012:
+   573     0758  00F0               	movwf	??_row4
+   574     0759  1A06               	btfsc	6,4	;volatile
+   575     075A  2F5C               	goto	u1021
+   576     075B  2F5E               	goto	u1020
+   577     075C                     u1021:
+   578     075C  3001               	movlw	1
+   579     075D  2F5F               	goto	u1022
+   580     075E                     u1020:
+   581     075E  3000               	movlw	0
+   582     075F                     u1022:
+   583     075F  0670               	xorwf	??_row4,w
+   584     0760  1D03               	skipz
+   585     0761  2F63               	goto	u1031
+   586     0762  2F64               	goto	u1030
+   587     0763                     u1031:
+   588     0763  2F79               	goto	l825
+   589     0764                     u1030:
+   590     0764                     l821:
+   591     0764  083D               	movf	_ca+13,w
+   592     0765  0088               	movwf	8	;volatile
+   593     0766                     l823:
+   594     0766  1986               	btfsc	6,3	;volatile
+   595     0767  2F69               	goto	u1041
+   596     0768  2F6B               	goto	u1040
+   597     0769                     u1041:
+   598     0769  3001               	movlw	1
+   599     076A  2F6C               	goto	u1042
+   600     076B                     u1040:
+   601     076B  3000               	movlw	0
+   602     076C                     u1042:
+   603     076C  00F0               	movwf	??_row4
+   604     076D  1A06               	btfsc	6,4	;volatile
+   605     076E  2F70               	goto	u1051
+   606     076F  2F72               	goto	u1050
+   607     0770                     u1051:
+   608     0770  3001               	movlw	1
+   609     0771  2F73               	goto	u1052
+   610     0772                     u1050:
+   611     0772  3000               	movlw	0
+   612     0773                     u1052:
+   613     0773  0670               	xorwf	??_row4,w
+   614     0774  1903               	skipnz
+   615     0775  2F77               	goto	u1061
+   616     0776  2F78               	goto	u1060
+   617     0777                     u1061:
+   618     0777  2F66               	goto	l823
+   619     0778                     u1060:
+   620     0778  2FED               	goto	l139
+   621     0779                     l825:
+   622                           
+   623                           ;KEYPAD.h: 67: else if(RB5==RB3) { PORTD = ca[0] ; while(RB5==RB3); }
+   624     0779  1986               	btfsc	6,3	;volatile
+   625     077A  2F7C               	goto	u1071
+   626     077B  2F7E               	goto	u1070
+   627     077C                     u1071:
+   628     077C  3001               	movlw	1
+   629     077D  2F7F               	goto	u1072
+   630     077E                     u1070:
+   631     077E  3000               	movlw	0
+   632     077F                     u1072:
+   633     077F  00F0               	movwf	??_row4
+   634     0780  1A86               	btfsc	6,5	;volatile
+   635     0781  2F83               	goto	u1081
+   636     0782  2F85               	goto	u1080
+   637     0783                     u1081:
+   638     0783  3001               	movlw	1
+   639     0784  2F86               	goto	u1082
+   640     0785                     u1080:
+   641     0785  3000               	movlw	0
+   642     0786                     u1082:
+   643     0786  0670               	xorwf	??_row4,w
+   644     0787  1D03               	skipz
+   645     0788  2F8A               	goto	u1091
+   646     0789  2F8B               	goto	u1090
+   647     078A                     u1091:
+   648     078A  2FA0               	goto	l831
+   649     078B                     u1090:
+   650     078B                     l827:
+   651     078B  0830               	movf	_ca,w
+   652     078C  0088               	movwf	8	;volatile
+   653     078D                     l829:
+   654     078D  1986               	btfsc	6,3	;volatile
+   655     078E  2F90               	goto	u1101
+   656     078F  2F92               	goto	u1100
+   657     0790                     u1101:
+   658     0790  3001               	movlw	1
+   659     0791  2F93               	goto	u1102
+   660     0792                     u1100:
+   661     0792  3000               	movlw	0
+   662     0793                     u1102:
+   663     0793  00F0               	movwf	??_row4
+   664     0794  1A86               	btfsc	6,5	;volatile
+   665     0795  2F97               	goto	u1111
+   666     0796  2F99               	goto	u1110
+   667     0797                     u1111:
+   668     0797  3001               	movlw	1
+   669     0798  2F9A               	goto	u1112
+   670     0799                     u1110:
+   671     0799  3000               	movlw	0
+   672     079A                     u1112:
+   673     079A  0670               	xorwf	??_row4,w
+   674     079B  1903               	skipnz
+   675     079C  2F9E               	goto	u1121
+   676     079D  2F9F               	goto	u1120
+   677     079E                     u1121:
+   678     079E  2F8D               	goto	l829
+   679     079F                     u1120:
+   680     079F  2FED               	goto	l139
+   681     07A0                     l831:
+   682                           
+   683                           ;KEYPAD.h: 68: else if(RB6==RB3) { PORTD = ca[14] ; while(RB6==RB3); }
+   684     07A0  1986               	btfsc	6,3	;volatile
+   685     07A1  2FA3               	goto	u1131
+   686     07A2  2FA5               	goto	u1130
+   687     07A3                     u1131:
+   688     07A3  3001               	movlw	1
+   689     07A4  2FA6               	goto	u1132
+   690     07A5                     u1130:
+   691     07A5  3000               	movlw	0
+   692     07A6                     u1132:
+   693     07A6  00F0               	movwf	??_row4
+   694     07A7  1B06               	btfsc	6,6	;volatile
+   695     07A8  2FAA               	goto	u1141
+   696     07A9  2FAC               	goto	u1140
+   697     07AA                     u1141:
+   698     07AA  3001               	movlw	1
+   699     07AB  2FAD               	goto	u1142
+   700     07AC                     u1140:
+   701     07AC  3000               	movlw	0
+   702     07AD                     u1142:
+   703     07AD  0670               	xorwf	??_row4,w
+   704     07AE  1D03               	skipz
+   705     07AF  2FB1               	goto	u1151
+   706     07B0  2FB2               	goto	u1150
+   707     07B1                     u1151:
+   708     07B1  2FC7               	goto	l837
+   709     07B2                     u1150:
+   710     07B2                     l833:
+   711     07B2  083E               	movf	_ca+14,w
+   712     07B3  0088               	movwf	8	;volatile
+   713     07B4                     l835:
+   714     07B4  1986               	btfsc	6,3	;volatile
+   715     07B5  2FB7               	goto	u1161
+   716     07B6  2FB9               	goto	u1160
+   717     07B7                     u1161:
+   718     07B7  3001               	movlw	1
+   719     07B8  2FBA               	goto	u1162
+   720     07B9                     u1160:
+   721     07B9  3000               	movlw	0
+   722     07BA                     u1162:
+   723     07BA  00F0               	movwf	??_row4
+   724     07BB  1B06               	btfsc	6,6	;volatile
+   725     07BC  2FBE               	goto	u1171
+   726     07BD  2FC0               	goto	u1170
+   727     07BE                     u1171:
+   728     07BE  3001               	movlw	1
+   729     07BF  2FC1               	goto	u1172
+   730     07C0                     u1170:
+   731     07C0  3000               	movlw	0
+   732     07C1                     u1172:
+   733     07C1  0670               	xorwf	??_row4,w
+   734     07C2  1903               	skipnz
+   735     07C3  2FC5               	goto	u1181
+   736     07C4  2FC6               	goto	u1180
+   737     07C5                     u1181:
+   738     07C5  2FB4               	goto	l835
+   739     07C6                     u1180:
+   740     07C6  2FED               	goto	l139
+   741     07C7                     l837:
+   742                           
+   743                           ;KEYPAD.h: 69: else if(RB7==RB3) { PORTD = ca[15] ; while(RB7==RB3); }
+   744     07C7  1986               	btfsc	6,3	;volatile
+   745     07C8  2FCA               	goto	u1191
+   746     07C9  2FCC               	goto	u1190
+   747     07CA                     u1191:
+   748     07CA  3001               	movlw	1
+   749     07CB  2FCD               	goto	u1192
+   750     07CC                     u1190:
+   751     07CC  3000               	movlw	0
+   752     07CD                     u1192:
+   753     07CD  00F0               	movwf	??_row4
+   754     07CE  1B86               	btfsc	6,7	;volatile
+   755     07CF  2FD1               	goto	u1201
+   756     07D0  2FD3               	goto	u1200
+   757     07D1                     u1201:
+   758     07D1  3001               	movlw	1
+   759     07D2  2FD4               	goto	u1202
+   760     07D3                     u1200:
+   761     07D3  3000               	movlw	0
+   762     07D4                     u1202:
+   763     07D4  0670               	xorwf	??_row4,w
+   764     07D5  1D03               	skipz
+   765     07D6  2FD8               	goto	u1211
+   766     07D7  2FD9               	goto	u1210
+   767     07D8                     u1211:
+   768     07D8  2FED               	goto	l139
+   769     07D9                     u1210:
+   770     07D9                     l839:
+   771     07D9  083F               	movf	_ca+15,w
+   772     07DA  0088               	movwf	8	;volatile
+   773     07DB                     l841:
+   774     07DB  1986               	btfsc	6,3	;volatile
+   775     07DC  2FDE               	goto	u1221
+   776     07DD  2FE0               	goto	u1220
+   777     07DE                     u1221:
+   778     07DE  3001               	movlw	1
+   779     07DF  2FE1               	goto	u1222
+   780     07E0                     u1220:
+   781     07E0  3000               	movlw	0
+   782     07E1                     u1222:
+   783     07E1  00F0               	movwf	??_row4
+   784     07E2  1B86               	btfsc	6,7	;volatile
+   785     07E3  2FE5               	goto	u1231
+   786     07E4  2FE7               	goto	u1230
+   787     07E5                     u1231:
+   788     07E5  3001               	movlw	1
+   789     07E6  2FE8               	goto	u1232
+   790     07E7                     u1230:
+   791     07E7  3000               	movlw	0
+   792     07E8                     u1232:
+   793     07E8  0670               	xorwf	??_row4,w
+   794     07E9  1903               	skipnz
+   795     07EA  2FEC               	goto	u1241
+   796     07EB  2FED               	goto	u1240
+   797     07EC                     u1241:
+   798     07EC  2FDB               	goto	l841
+   799     07ED                     u1240:
+   800     07ED                     l139:
+   801     07ED  0008               	return
+   802     07EE                     __end_of_row4:
+   803                           
+   804                           	psect	text3
+   805     0648                     __ptext3:	
+   806 ;; *************** function _row3 *****************
+   807 ;; Defined at:
+   808 ;;		line 50 in file "KEYPAD.h"
+   809 ;; Parameters:    Size  Location     Type
+   810 ;;		None
+   811 ;; Auto vars:     Size  Location     Type
+   812 ;;		None
+   813 ;; Return value:  Size  Location     Type
+   814 ;;                  1    wreg      void 
+   815 ;; Registers used:
+   816 ;;		wreg
+   817 ;; Tracked objects:
+   818 ;;		On entry : 0/0
+   819 ;;		On exit  : 0/0
+   820 ;;		Unchanged: 0/0
+   821 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   822 ;;      Params:         0       0       0       0       0
+   823 ;;      Locals:         0       0       0       0       0
+   824 ;;      Temps:          1       0       0       0       0
+   825 ;;      Totals:         1       0       0       0       0
+   826 ;;Total ram usage:        1 bytes
+   827 ;; Hardware stack levels used: 1
+   828 ;; This function calls:
+   829 ;;		Nothing
+   830 ;; This function is called by:
+   831 ;;		_keypad
+   832 ;; This function uses a non-reentrant model
+   833 ;;
+   834                           
+   835     0648                     _row3:	
+   836                           ;psect for function _row3
+   837                           
+   838     0648                     l791:	
+   839                           ;incstack = 0
+   840                           ; Regs used in _row3: [wreg]
+   841                           
+   842                           
+   843                           ;KEYPAD.h: 52: RB4=RB5=RB6=RB7=1;
+   844     0648  1283               	bcf	3,5	;RP0=0, select bank0
+   845     0649  1303               	bcf	3,6	;RP1=0, select bank0
+   846     064A  1786               	bsf	6,7	;volatile
+   847     064B  1B86               	btfsc	6,7	;volatile
+   848     064C  2E4E               	goto	u631
+   849     064D  2E52               	goto	u630
+   850     064E                     u631:
+   851     064E  1283               	bcf	3,5	;RP0=0, select bank0
+   852     064F  1303               	bcf	3,6	;RP1=0, select bank0
+   853     0650  1706               	bsf	6,6	;volatile
+   854     0651  2E55               	goto	u644
+   855     0652                     u630:
+   856     0652  1283               	bcf	3,5	;RP0=0, select bank0
+   857     0653  1303               	bcf	3,6	;RP1=0, select bank0
+   858     0654  1306               	bcf	6,6	;volatile
+   859     0655                     u644:
+   860     0655  1B06               	btfsc	6,6	;volatile
+   861     0656  2E58               	goto	u641
+   862     0657  2E5C               	goto	u640
+   863     0658                     u641:
+   864     0658  1283               	bcf	3,5	;RP0=0, select bank0
+   865     0659  1303               	bcf	3,6	;RP1=0, select bank0
+   866     065A  1686               	bsf	6,5	;volatile
+   867     065B  2E5F               	goto	u654
+   868     065C                     u640:
+   869     065C  1283               	bcf	3,5	;RP0=0, select bank0
+   870     065D  1303               	bcf	3,6	;RP1=0, select bank0
+   871     065E  1286               	bcf	6,5	;volatile
+   872     065F                     u654:
+   873     065F  1A86               	btfsc	6,5	;volatile
+   874     0660  2E62               	goto	u651
+   875     0661  2E66               	goto	u650
+   876     0662                     u651:
+   877     0662  1283               	bcf	3,5	;RP0=0, select bank0
+   878     0663  1303               	bcf	3,6	;RP1=0, select bank0
+   879     0664  1606               	bsf	6,4	;volatile
+   880     0665  2E69               	goto	u664
+   881     0666                     u650:
+   882     0666  1283               	bcf	3,5	;RP0=0, select bank0
+   883     0667  1303               	bcf	3,6	;RP1=0, select bank0
+   884     0668  1206               	bcf	6,4	;volatile
+   885     0669                     u664:
+   886                           
+   887                           ;KEYPAD.h: 53: RB3=RB0=RB1=1;
+   888     0669  1486               	bsf	6,1	;volatile
+   889     066A  1886               	btfsc	6,1	;volatile
+   890     066B  2E6D               	goto	u671
+   891     066C  2E71               	goto	u670
+   892     066D                     u671:
+   893     066D  1283               	bcf	3,5	;RP0=0, select bank0
+   894     066E  1303               	bcf	3,6	;RP1=0, select bank0
+   895     066F  1406               	bsf	6,0	;volatile
+   896     0670  2E74               	goto	u684
+   897     0671                     u670:
+   898     0671  1283               	bcf	3,5	;RP0=0, select bank0
+   899     0672  1303               	bcf	3,6	;RP1=0, select bank0
+   900     0673  1006               	bcf	6,0	;volatile
+   901     0674                     u684:
+   902     0674  1806               	btfsc	6,0	;volatile
+   903     0675  2E77               	goto	u681
+   904     0676  2E7B               	goto	u680
+   905     0677                     u681:
+   906     0677  1283               	bcf	3,5	;RP0=0, select bank0
+   907     0678  1303               	bcf	3,6	;RP1=0, select bank0
+   908     0679  1586               	bsf	6,3	;volatile
+   909     067A  2E7E               	goto	u694
+   910     067B                     u680:
+   911     067B  1283               	bcf	3,5	;RP0=0, select bank0
+   912     067C  1303               	bcf	3,6	;RP1=0, select bank0
+   913     067D  1186               	bcf	6,3	;volatile
+   914     067E                     u694:
+   915                           
+   916                           ;KEYPAD.h: 54: RB2=0;
+   917     067E  1106               	bcf	6,2	;volatile
+   918     067F                     l793:
+   919                           
+   920                           ;KEYPAD.h: 55: if(RB4==RB2) { PORTD = ca[7] ; while(RB4==RB2); }
+   921     067F  1906               	btfsc	6,2	;volatile
+   922     0680  2E82               	goto	u701
+   923     0681  2E84               	goto	u700
+   924     0682                     u701:
+   925     0682  3001               	movlw	1
+   926     0683  2E85               	goto	u702
+   927     0684                     u700:
+   928     0684  3000               	movlw	0
+   929     0685                     u702:
+   930     0685  00F0               	movwf	??_row3
+   931     0686  1A06               	btfsc	6,4	;volatile
+   932     0687  2E89               	goto	u711
+   933     0688  2E8B               	goto	u710
+   934     0689                     u711:
+   935     0689  3001               	movlw	1
+   936     068A  2E8C               	goto	u712
+   937     068B                     u710:
+   938     068B  3000               	movlw	0
+   939     068C                     u712:
+   940     068C  0670               	xorwf	??_row3,w
+   941     068D  1D03               	skipz
+   942     068E  2E90               	goto	u721
+   943     068F  2E91               	goto	u720
+   944     0690                     u721:
+   945     0690  2EA6               	goto	l799
+   946     0691                     u720:
+   947     0691                     l795:
+   948     0691  0837               	movf	_ca+7,w
+   949     0692  0088               	movwf	8	;volatile
+   950     0693                     l797:
+   951     0693  1906               	btfsc	6,2	;volatile
+   952     0694  2E96               	goto	u731
+   953     0695  2E98               	goto	u730
+   954     0696                     u731:
+   955     0696  3001               	movlw	1
+   956     0697  2E99               	goto	u732
+   957     0698                     u730:
+   958     0698  3000               	movlw	0
+   959     0699                     u732:
+   960     0699  00F0               	movwf	??_row3
+   961     069A  1A06               	btfsc	6,4	;volatile
+   962     069B  2E9D               	goto	u741
+   963     069C  2E9F               	goto	u740
+   964     069D                     u741:
+   965     069D  3001               	movlw	1
+   966     069E  2EA0               	goto	u742
+   967     069F                     u740:
+   968     069F  3000               	movlw	0
+   969     06A0                     u742:
+   970     06A0  0670               	xorwf	??_row3,w
+   971     06A1  1903               	skipnz
+   972     06A2  2EA4               	goto	u751
+   973     06A3  2EA5               	goto	u750
+   974     06A4                     u751:
+   975     06A4  2E93               	goto	l797
+   976     06A5                     u750:
+   977     06A5  2F1A               	goto	l117
+   978     06A6                     l799:
+   979                           
+   980                           ;KEYPAD.h: 56: else if(RB5==RB2) { PORTD = ca[8] ; while(RB5==RB2); }
+   981     06A6  1906               	btfsc	6,2	;volatile
+   982     06A7  2EA9               	goto	u761
+   983     06A8  2EAB               	goto	u760
+   984     06A9                     u761:
+   985     06A9  3001               	movlw	1
+   986     06AA  2EAC               	goto	u762
+   987     06AB                     u760:
+   988     06AB  3000               	movlw	0
+   989     06AC                     u762:
+   990     06AC  00F0               	movwf	??_row3
+   991     06AD  1A86               	btfsc	6,5	;volatile
+   992     06AE  2EB0               	goto	u771
+   993     06AF  2EB2               	goto	u770
+   994     06B0                     u771:
+   995     06B0  3001               	movlw	1
+   996     06B1  2EB3               	goto	u772
+   997     06B2                     u770:
+   998     06B2  3000               	movlw	0
+   999     06B3                     u772:
+  1000     06B3  0670               	xorwf	??_row3,w
+  1001     06B4  1D03               	skipz
+  1002     06B5  2EB7               	goto	u781
+  1003     06B6  2EB8               	goto	u780
+  1004     06B7                     u781:
+  1005     06B7  2ECD               	goto	l805
+  1006     06B8                     u780:
+  1007     06B8                     l801:
+  1008     06B8  0838               	movf	_ca+8,w
+  1009     06B9  0088               	movwf	8	;volatile
+  1010     06BA                     l803:
+  1011     06BA  1906               	btfsc	6,2	;volatile
+  1012     06BB  2EBD               	goto	u791
+  1013     06BC  2EBF               	goto	u790
+  1014     06BD                     u791:
+  1015     06BD  3001               	movlw	1
+  1016     06BE  2EC0               	goto	u792
+  1017     06BF                     u790:
+  1018     06BF  3000               	movlw	0
+  1019     06C0                     u792:
+  1020     06C0  00F0               	movwf	??_row3
+  1021     06C1  1A86               	btfsc	6,5	;volatile
+  1022     06C2  2EC4               	goto	u801
+  1023     06C3  2EC6               	goto	u800
+  1024     06C4                     u801:
+  1025     06C4  3001               	movlw	1
+  1026     06C5  2EC7               	goto	u802
+  1027     06C6                     u800:
+  1028     06C6  3000               	movlw	0
+  1029     06C7                     u802:
+  1030     06C7  0670               	xorwf	??_row3,w
+  1031     06C8  1903               	skipnz
+  1032     06C9  2ECB               	goto	u811
+  1033     06CA  2ECC               	goto	u810
+  1034     06CB                     u811:
+  1035     06CB  2EBA               	goto	l803
+  1036     06CC                     u810:
+  1037     06CC  2F1A               	goto	l117
+  1038     06CD                     l805:
+  1039                           
+  1040                           ;KEYPAD.h: 57: else if(RB6==RB2) { PORTD = ca[9] ; while(RB6==RB2); }
+  1041     06CD  1906               	btfsc	6,2	;volatile
+  1042     06CE  2ED0               	goto	u821
+  1043     06CF  2ED2               	goto	u820
+  1044     06D0                     u821:
+  1045     06D0  3001               	movlw	1
+  1046     06D1  2ED3               	goto	u822
+  1047     06D2                     u820:
+  1048     06D2  3000               	movlw	0
+  1049     06D3                     u822:
+  1050     06D3  00F0               	movwf	??_row3
+  1051     06D4  1B06               	btfsc	6,6	;volatile
+  1052     06D5  2ED7               	goto	u831
+  1053     06D6  2ED9               	goto	u830
+  1054     06D7                     u831:
+  1055     06D7  3001               	movlw	1
+  1056     06D8  2EDA               	goto	u832
+  1057     06D9                     u830:
+  1058     06D9  3000               	movlw	0
+  1059     06DA                     u832:
+  1060     06DA  0670               	xorwf	??_row3,w
+  1061     06DB  1D03               	skipz
+  1062     06DC  2EDE               	goto	u841
+  1063     06DD  2EDF               	goto	u840
+  1064     06DE                     u841:
+  1065     06DE  2EF4               	goto	l811
+  1066     06DF                     u840:
+  1067     06DF                     l807:
+  1068     06DF  0839               	movf	_ca+9,w
+  1069     06E0  0088               	movwf	8	;volatile
+  1070     06E1                     l809:
+  1071     06E1  1906               	btfsc	6,2	;volatile
+  1072     06E2  2EE4               	goto	u851
+  1073     06E3  2EE6               	goto	u850
+  1074     06E4                     u851:
+  1075     06E4  3001               	movlw	1
+  1076     06E5  2EE7               	goto	u852
+  1077     06E6                     u850:
+  1078     06E6  3000               	movlw	0
+  1079     06E7                     u852:
+  1080     06E7  00F0               	movwf	??_row3
+  1081     06E8  1B06               	btfsc	6,6	;volatile
+  1082     06E9  2EEB               	goto	u861
+  1083     06EA  2EED               	goto	u860
+  1084     06EB                     u861:
+  1085     06EB  3001               	movlw	1
+  1086     06EC  2EEE               	goto	u862
+  1087     06ED                     u860:
+  1088     06ED  3000               	movlw	0
+  1089     06EE                     u862:
+  1090     06EE  0670               	xorwf	??_row3,w
+  1091     06EF  1903               	skipnz
+  1092     06F0  2EF2               	goto	u871
+  1093     06F1  2EF3               	goto	u870
+  1094     06F2                     u871:
+  1095     06F2  2EE1               	goto	l809
+  1096     06F3                     u870:
+  1097     06F3  2F1A               	goto	l117
+  1098     06F4                     l811:
+  1099                           
+  1100                           ;KEYPAD.h: 58: else if(RB7==RB2) { PORTD = ca[12] ; while(RB7==RB2); }
+  1101     06F4  1906               	btfsc	6,2	;volatile
+  1102     06F5  2EF7               	goto	u881
+  1103     06F6  2EF9               	goto	u880
+  1104     06F7                     u881:
+  1105     06F7  3001               	movlw	1
+  1106     06F8  2EFA               	goto	u882
+  1107     06F9                     u880:
+  1108     06F9  3000               	movlw	0
+  1109     06FA                     u882:
+  1110     06FA  00F0               	movwf	??_row3
+  1111     06FB  1B86               	btfsc	6,7	;volatile
+  1112     06FC  2EFE               	goto	u891
+  1113     06FD  2F00               	goto	u890
+  1114     06FE                     u891:
+  1115     06FE  3001               	movlw	1
+  1116     06FF  2F01               	goto	u892
+  1117     0700                     u890:
+  1118     0700  3000               	movlw	0
+  1119     0701                     u892:
+  1120     0701  0670               	xorwf	??_row3,w
+  1121     0702  1D03               	skipz
+  1122     0703  2F05               	goto	u901
+  1123     0704  2F06               	goto	u900
+  1124     0705                     u901:
+  1125     0705  2F1A               	goto	l117
+  1126     0706                     u900:
+  1127     0706                     l813:
+  1128     0706  083C               	movf	_ca+12,w
+  1129     0707  0088               	movwf	8	;volatile
+  1130     0708                     l815:
+  1131     0708  1906               	btfsc	6,2	;volatile
+  1132     0709  2F0B               	goto	u911
+  1133     070A  2F0D               	goto	u910
+  1134     070B                     u911:
+  1135     070B  3001               	movlw	1
+  1136     070C  2F0E               	goto	u912
+  1137     070D                     u910:
+  1138     070D  3000               	movlw	0
+  1139     070E                     u912:
+  1140     070E  00F0               	movwf	??_row3
+  1141     070F  1B86               	btfsc	6,7	;volatile
+  1142     0710  2F12               	goto	u921
+  1143     0711  2F14               	goto	u920
+  1144     0712                     u921:
+  1145     0712  3001               	movlw	1
+  1146     0713  2F15               	goto	u922
+  1147     0714                     u920:
+  1148     0714  3000               	movlw	0
+  1149     0715                     u922:
+  1150     0715  0670               	xorwf	??_row3,w
+  1151     0716  1903               	skipnz
+  1152     0717  2F19               	goto	u931
+  1153     0718  2F1A               	goto	u930
+  1154     0719                     u931:
+  1155     0719  2F08               	goto	l815
+  1156     071A                     u930:
+  1157     071A                     l117:
+  1158     071A  0008               	return
+  1159     071B                     __end_of_row3:
+  1160                           
+  1161                           	psect	text4
+  1162     0575                     __ptext4:	
+  1163 ;; *************** function _row2 *****************
+  1164 ;; Defined at:
+  1165 ;;		line 39 in file "KEYPAD.h"
+  1166 ;; Parameters:    Size  Location     Type
+  1167 ;;		None
+  1168 ;; Auto vars:     Size  Location     Type
+  1169 ;;		None
+  1170 ;; Return value:  Size  Location     Type
+  1171 ;;                  1    wreg      void 
+  1172 ;; Registers used:
+  1173 ;;		wreg
+  1174 ;; Tracked objects:
+  1175 ;;		On entry : 0/0
+  1176 ;;		On exit  : 0/0
+  1177 ;;		Unchanged: 0/0
+  1178 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+  1179 ;;      Params:         0       0       0       0       0
+  1180 ;;      Locals:         0       0       0       0       0
+  1181 ;;      Temps:          1       0       0       0       0
+  1182 ;;      Totals:         1       0       0       0       0
+  1183 ;;Total ram usage:        1 bytes
+  1184 ;; Hardware stack levels used: 1
+  1185 ;; This function calls:
+  1186 ;;		Nothing
+  1187 ;; This function is called by:
+  1188 ;;		_keypad
+  1189 ;; This function uses a non-reentrant model
+  1190 ;;
+  1191                           
+  1192     0575                     _row2:	
+  1193                           ;psect for function _row2
+  1194                           
+  1195     0575                     l765:	
+  1196                           ;incstack = 0
+  1197                           ; Regs used in _row2: [wreg]
+  1198                           
+  1199                           
+  1200                           ;KEYPAD.h: 41: RB4=RB5=RB6=RB7=1;
+  1201     0575  1283               	bcf	3,5	;RP0=0, select bank0
+  1202     0576  1303               	bcf	3,6	;RP1=0, select bank0
+  1203     0577  1786               	bsf	6,7	;volatile
+  1204     0578  1B86               	btfsc	6,7	;volatile
+  1205     0579  2D7B               	goto	u321
+  1206     057A  2D7F               	goto	u320
+  1207     057B                     u321:
+  1208     057B  1283               	bcf	3,5	;RP0=0, select bank0
+  1209     057C  1303               	bcf	3,6	;RP1=0, select bank0
+  1210     057D  1706               	bsf	6,6	;volatile
+  1211     057E  2D82               	goto	u334
+  1212     057F                     u320:
+  1213     057F  1283               	bcf	3,5	;RP0=0, select bank0
+  1214     0580  1303               	bcf	3,6	;RP1=0, select bank0
+  1215     0581  1306               	bcf	6,6	;volatile
+  1216     0582                     u334:
+  1217     0582  1B06               	btfsc	6,6	;volatile
+  1218     0583  2D85               	goto	u331
+  1219     0584  2D89               	goto	u330
+  1220     0585                     u331:
+  1221     0585  1283               	bcf	3,5	;RP0=0, select bank0
+  1222     0586  1303               	bcf	3,6	;RP1=0, select bank0
+  1223     0587  1686               	bsf	6,5	;volatile
+  1224     0588  2D8C               	goto	u344
+  1225     0589                     u330:
+  1226     0589  1283               	bcf	3,5	;RP0=0, select bank0
+  1227     058A  1303               	bcf	3,6	;RP1=0, select bank0
+  1228     058B  1286               	bcf	6,5	;volatile
+  1229     058C                     u344:
+  1230     058C  1A86               	btfsc	6,5	;volatile
+  1231     058D  2D8F               	goto	u341
+  1232     058E  2D93               	goto	u340
+  1233     058F                     u341:
+  1234     058F  1283               	bcf	3,5	;RP0=0, select bank0
+  1235     0590  1303               	bcf	3,6	;RP1=0, select bank0
+  1236     0591  1606               	bsf	6,4	;volatile
+  1237     0592  2D96               	goto	u354
+  1238     0593                     u340:
+  1239     0593  1283               	bcf	3,5	;RP0=0, select bank0
+  1240     0594  1303               	bcf	3,6	;RP1=0, select bank0
+  1241     0595  1206               	bcf	6,4	;volatile
+  1242     0596                     u354:
+  1243                           
+  1244                           ;KEYPAD.h: 42: RB2=RB3=RB0=1;
+  1245     0596  1406               	bsf	6,0	;volatile
+  1246     0597  1806               	btfsc	6,0	;volatile
+  1247     0598  2D9A               	goto	u361
+  1248     0599  2D9E               	goto	u360
+  1249     059A                     u361:
+  1250     059A  1283               	bcf	3,5	;RP0=0, select bank0
+  1251     059B  1303               	bcf	3,6	;RP1=0, select bank0
+  1252     059C  1586               	bsf	6,3	;volatile
+  1253     059D  2DA1               	goto	u374
+  1254     059E                     u360:
+  1255     059E  1283               	bcf	3,5	;RP0=0, select bank0
+  1256     059F  1303               	bcf	3,6	;RP1=0, select bank0
+  1257     05A0  1186               	bcf	6,3	;volatile
+  1258     05A1                     u374:
+  1259     05A1  1986               	btfsc	6,3	;volatile
+  1260     05A2  2DA4               	goto	u371
+  1261     05A3  2DA8               	goto	u370
+  1262     05A4                     u371:
+  1263     05A4  1283               	bcf	3,5	;RP0=0, select bank0
+  1264     05A5  1303               	bcf	3,6	;RP1=0, select bank0
+  1265     05A6  1506               	bsf	6,2	;volatile
+  1266     05A7  2DAB               	goto	u384
+  1267     05A8                     u370:
+  1268     05A8  1283               	bcf	3,5	;RP0=0, select bank0
+  1269     05A9  1303               	bcf	3,6	;RP1=0, select bank0
+  1270     05AA  1106               	bcf	6,2	;volatile
+  1271     05AB                     u384:
+  1272                           
+  1273                           ;KEYPAD.h: 43: RB1=0;
+  1274     05AB  1086               	bcf	6,1	;volatile
+  1275     05AC                     l767:
+  1276                           
+  1277                           ;KEYPAD.h: 44: if(RB4==RB1) { PORTD = ca[4] ; while(RB4==RB1); }
+  1278     05AC  1886               	btfsc	6,1	;volatile
+  1279     05AD  2DAF               	goto	u391
+  1280     05AE  2DB1               	goto	u390
+  1281     05AF                     u391:
+  1282     05AF  3001               	movlw	1
+  1283     05B0  2DB2               	goto	u392
+  1284     05B1                     u390:
+  1285     05B1  3000               	movlw	0
+  1286     05B2                     u392:
+  1287     05B2  00F0               	movwf	??_row2
+  1288     05B3  1A06               	btfsc	6,4	;volatile
+  1289     05B4  2DB6               	goto	u401
+  1290     05B5  2DB8               	goto	u400
+  1291     05B6                     u401:
+  1292     05B6  3001               	movlw	1
+  1293     05B7  2DB9               	goto	u402
+  1294     05B8                     u400:
+  1295     05B8  3000               	movlw	0
+  1296     05B9                     u402:
+  1297     05B9  0670               	xorwf	??_row2,w
+  1298     05BA  1D03               	skipz
+  1299     05BB  2DBD               	goto	u411
+  1300     05BC  2DBE               	goto	u410
+  1301     05BD                     u411:
+  1302     05BD  2DD3               	goto	l773
+  1303     05BE                     u410:
+  1304     05BE                     l769:
+  1305     05BE  0834               	movf	_ca+4,w
+  1306     05BF  0088               	movwf	8	;volatile
+  1307     05C0                     l771:
+  1308     05C0  1886               	btfsc	6,1	;volatile
+  1309     05C1  2DC3               	goto	u421
+  1310     05C2  2DC5               	goto	u420
+  1311     05C3                     u421:
+  1312     05C3  3001               	movlw	1
+  1313     05C4  2DC6               	goto	u422
+  1314     05C5                     u420:
+  1315     05C5  3000               	movlw	0
+  1316     05C6                     u422:
+  1317     05C6  00F0               	movwf	??_row2
+  1318     05C7  1A06               	btfsc	6,4	;volatile
+  1319     05C8  2DCA               	goto	u431
+  1320     05C9  2DCC               	goto	u430
+  1321     05CA                     u431:
+  1322     05CA  3001               	movlw	1
+  1323     05CB  2DCD               	goto	u432
+  1324     05CC                     u430:
+  1325     05CC  3000               	movlw	0
+  1326     05CD                     u432:
+  1327     05CD  0670               	xorwf	??_row2,w
+  1328     05CE  1903               	skipnz
+  1329     05CF  2DD1               	goto	u441
+  1330     05D0  2DD2               	goto	u440
+  1331     05D1                     u441:
+  1332     05D1  2DC0               	goto	l771
+  1333     05D2                     u440:
+  1334     05D2  2E47               	goto	l95
+  1335     05D3                     l773:
+  1336                           
+  1337                           ;KEYPAD.h: 45: else if(RB5==RB1) { PORTD = ca[5] ; while(RB5==RB1); }
+  1338     05D3  1886               	btfsc	6,1	;volatile
+  1339     05D4  2DD6               	goto	u451
+  1340     05D5  2DD8               	goto	u450
+  1341     05D6                     u451:
+  1342     05D6  3001               	movlw	1
+  1343     05D7  2DD9               	goto	u452
+  1344     05D8                     u450:
+  1345     05D8  3000               	movlw	0
+  1346     05D9                     u452:
+  1347     05D9  00F0               	movwf	??_row2
+  1348     05DA  1A86               	btfsc	6,5	;volatile
+  1349     05DB  2DDD               	goto	u461
+  1350     05DC  2DDF               	goto	u460
+  1351     05DD                     u461:
+  1352     05DD  3001               	movlw	1
+  1353     05DE  2DE0               	goto	u462
+  1354     05DF                     u460:
+  1355     05DF  3000               	movlw	0
+  1356     05E0                     u462:
+  1357     05E0  0670               	xorwf	??_row2,w
+  1358     05E1  1D03               	skipz
+  1359     05E2  2DE4               	goto	u471
+  1360     05E3  2DE5               	goto	u470
+  1361     05E4                     u471:
+  1362     05E4  2DFA               	goto	l779
+  1363     05E5                     u470:
+  1364     05E5                     l775:
+  1365     05E5  0835               	movf	_ca+5,w
+  1366     05E6  0088               	movwf	8	;volatile
+  1367     05E7                     l777:
+  1368     05E7  1886               	btfsc	6,1	;volatile
+  1369     05E8  2DEA               	goto	u481
+  1370     05E9  2DEC               	goto	u480
+  1371     05EA                     u481:
+  1372     05EA  3001               	movlw	1
+  1373     05EB  2DED               	goto	u482
+  1374     05EC                     u480:
+  1375     05EC  3000               	movlw	0
+  1376     05ED                     u482:
+  1377     05ED  00F0               	movwf	??_row2
+  1378     05EE  1A86               	btfsc	6,5	;volatile
+  1379     05EF  2DF1               	goto	u491
+  1380     05F0  2DF3               	goto	u490
+  1381     05F1                     u491:
+  1382     05F1  3001               	movlw	1
+  1383     05F2  2DF4               	goto	u492
+  1384     05F3                     u490:
+  1385     05F3  3000               	movlw	0
+  1386     05F4                     u492:
+  1387     05F4  0670               	xorwf	??_row2,w
+  1388     05F5  1903               	skipnz
+  1389     05F6  2DF8               	goto	u501
+  1390     05F7  2DF9               	goto	u500
+  1391     05F8                     u501:
+  1392     05F8  2DE7               	goto	l777
+  1393     05F9                     u500:
+  1394     05F9  2E47               	goto	l95
+  1395     05FA                     l779:
+  1396                           
+  1397                           ;KEYPAD.h: 46: else if(RB6==RB1) { PORTD = ca[6] ; while(RB6==RB1); }
+  1398     05FA  1886               	btfsc	6,1	;volatile
+  1399     05FB  2DFD               	goto	u511
+  1400     05FC  2DFF               	goto	u510
+  1401     05FD                     u511:
+  1402     05FD  3001               	movlw	1
+  1403     05FE  2E00               	goto	u512
+  1404     05FF                     u510:
+  1405     05FF  3000               	movlw	0
+  1406     0600                     u512:
+  1407     0600  00F0               	movwf	??_row2
+  1408     0601  1B06               	btfsc	6,6	;volatile
+  1409     0602  2E04               	goto	u521
+  1410     0603  2E06               	goto	u520
+  1411     0604                     u521:
+  1412     0604  3001               	movlw	1
+  1413     0605  2E07               	goto	u522
+  1414     0606                     u520:
+  1415     0606  3000               	movlw	0
+  1416     0607                     u522:
+  1417     0607  0670               	xorwf	??_row2,w
+  1418     0608  1D03               	skipz
+  1419     0609  2E0B               	goto	u531
+  1420     060A  2E0C               	goto	u530
+  1421     060B                     u531:
+  1422     060B  2E21               	goto	l785
+  1423     060C                     u530:
+  1424     060C                     l781:
+  1425     060C  0836               	movf	_ca+6,w
+  1426     060D  0088               	movwf	8	;volatile
+  1427     060E                     l783:
+  1428     060E  1886               	btfsc	6,1	;volatile
+  1429     060F  2E11               	goto	u541
+  1430     0610  2E13               	goto	u540
+  1431     0611                     u541:
+  1432     0611  3001               	movlw	1
+  1433     0612  2E14               	goto	u542
+  1434     0613                     u540:
+  1435     0613  3000               	movlw	0
+  1436     0614                     u542:
+  1437     0614  00F0               	movwf	??_row2
+  1438     0615  1B06               	btfsc	6,6	;volatile
+  1439     0616  2E18               	goto	u551
+  1440     0617  2E1A               	goto	u550
+  1441     0618                     u551:
+  1442     0618  3001               	movlw	1
+  1443     0619  2E1B               	goto	u552
+  1444     061A                     u550:
+  1445     061A  3000               	movlw	0
+  1446     061B                     u552:
+  1447     061B  0670               	xorwf	??_row2,w
+  1448     061C  1903               	skipnz
+  1449     061D  2E1F               	goto	u561
+  1450     061E  2E20               	goto	u560
+  1451     061F                     u561:
+  1452     061F  2E0E               	goto	l783
+  1453     0620                     u560:
+  1454     0620  2E47               	goto	l95
+  1455     0621                     l785:
+  1456                           
+  1457                           ;KEYPAD.h: 47: else if(RB7==RB1) { PORTD = ca[11] ; while(RB7==RB1); }
+  1458     0621  1886               	btfsc	6,1	;volatile
+  1459     0622  2E24               	goto	u571
+  1460     0623  2E26               	goto	u570
+  1461     0624                     u571:
+  1462     0624  3001               	movlw	1
+  1463     0625  2E27               	goto	u572
+  1464     0626                     u570:
+  1465     0626  3000               	movlw	0
+  1466     0627                     u572:
+  1467     0627  00F0               	movwf	??_row2
+  1468     0628  1B86               	btfsc	6,7	;volatile
+  1469     0629  2E2B               	goto	u581
+  1470     062A  2E2D               	goto	u580
+  1471     062B                     u581:
+  1472     062B  3001               	movlw	1
+  1473     062C  2E2E               	goto	u582
+  1474     062D                     u580:
+  1475     062D  3000               	movlw	0
+  1476     062E                     u582:
+  1477     062E  0670               	xorwf	??_row2,w
+  1478     062F  1D03               	skipz
+  1479     0630  2E32               	goto	u591
+  1480     0631  2E33               	goto	u590
+  1481     0632                     u591:
+  1482     0632  2E47               	goto	l95
+  1483     0633                     u590:
+  1484     0633                     l787:
+  1485     0633  083B               	movf	_ca+11,w
+  1486     0634  0088               	movwf	8	;volatile
+  1487     0635                     l789:
+  1488     0635  1886               	btfsc	6,1	;volatile
+  1489     0636  2E38               	goto	u601
+  1490     0637  2E3A               	goto	u600
+  1491     0638                     u601:
+  1492     0638  3001               	movlw	1
+  1493     0639  2E3B               	goto	u602
+  1494     063A                     u600:
+  1495     063A  3000               	movlw	0
+  1496     063B                     u602:
+  1497     063B  00F0               	movwf	??_row2
+  1498     063C  1B86               	btfsc	6,7	;volatile
+  1499     063D  2E3F               	goto	u611
+  1500     063E  2E41               	goto	u610
+  1501     063F                     u611:
+  1502     063F  3001               	movlw	1
+  1503     0640  2E42               	goto	u612
+  1504     0641                     u610:
+  1505     0641  3000               	movlw	0
+  1506     0642                     u612:
+  1507     0642  0670               	xorwf	??_row2,w
+  1508     0643  1903               	skipnz
+  1509     0644  2E46               	goto	u621
+  1510     0645  2E47               	goto	u620
+  1511     0646                     u621:
+  1512     0646  2E35               	goto	l789
+  1513     0647                     u620:
+  1514     0647                     l95:
+  1515     0647  0008               	return
+  1516     0648                     __end_of_row2:
+  1517                           
+  1518                           	psect	text5
+  1519     04A2                     __ptext5:	
+  1520 ;; *************** function _row1 *****************
+  1521 ;; Defined at:
+  1522 ;;		line 28 in file "KEYPAD.h"
+  1523 ;; Parameters:    Size  Location     Type
+  1524 ;;		None
+  1525 ;; Auto vars:     Size  Location     Type
+  1526 ;;		None
+  1527 ;; Return value:  Size  Location     Type
+  1528 ;;                  1    wreg      void 
+  1529 ;; Registers used:
+  1530 ;;		wreg
+  1531 ;; Tracked objects:
+  1532 ;;		On entry : 0/0
+  1533 ;;		On exit  : 0/0
+  1534 ;;		Unchanged: 0/0
+  1535 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+  1536 ;;      Params:         0       0       0       0       0
+  1537 ;;      Locals:         0       0       0       0       0
+  1538 ;;      Temps:          1       0       0       0       0
+  1539 ;;      Totals:         1       0       0       0       0
+  1540 ;;Total ram usage:        1 bytes
+  1541 ;; Hardware stack levels used: 1
+  1542 ;; This function calls:
+  1543 ;;		Nothing
+  1544 ;; This function is called by:
+  1545 ;;		_keypad
+  1546 ;; This function uses a non-reentrant model
+  1547 ;;
+  1548                           
+  1549     04A2                     _row1:	
+  1550                           ;psect for function _row1
+  1551                           
+  1552     04A2                     l739:	
+  1553                           ;incstack = 0
+  1554                           ; Regs used in _row1: [wreg]
+  1555                           
+  1556                           
+  1557                           ;KEYPAD.h: 30: RB4=RB5=RB6=RB7=1;
+  1558     04A2  1283               	bcf	3,5	;RP0=0, select bank0
+  1559     04A3  1303               	bcf	3,6	;RP1=0, select bank0
+  1560     04A4  1786               	bsf	6,7	;volatile
+  1561     04A5  1B86               	btfsc	6,7	;volatile
+  1562     04A6  2CA8               	goto	u11
+  1563     04A7  2CAC               	goto	u10
+  1564     04A8                     u11:
+  1565     04A8  1283               	bcf	3,5	;RP0=0, select bank0
+  1566     04A9  1303               	bcf	3,6	;RP1=0, select bank0
+  1567     04AA  1706               	bsf	6,6	;volatile
+  1568     04AB  2CAF               	goto	u24
+  1569     04AC                     u10:
+  1570     04AC  1283               	bcf	3,5	;RP0=0, select bank0
+  1571     04AD  1303               	bcf	3,6	;RP1=0, select bank0
+  1572     04AE  1306               	bcf	6,6	;volatile
+  1573     04AF                     u24:
+  1574     04AF  1B06               	btfsc	6,6	;volatile
+  1575     04B0  2CB2               	goto	u21
+  1576     04B1  2CB6               	goto	u20
+  1577     04B2                     u21:
+  1578     04B2  1283               	bcf	3,5	;RP0=0, select bank0
+  1579     04B3  1303               	bcf	3,6	;RP1=0, select bank0
+  1580     04B4  1686               	bsf	6,5	;volatile
+  1581     04B5  2CB9               	goto	u34
+  1582     04B6                     u20:
+  1583     04B6  1283               	bcf	3,5	;RP0=0, select bank0
+  1584     04B7  1303               	bcf	3,6	;RP1=0, select bank0
+  1585     04B8  1286               	bcf	6,5	;volatile
+  1586     04B9                     u34:
+  1587     04B9  1A86               	btfsc	6,5	;volatile
+  1588     04BA  2CBC               	goto	u31
+  1589     04BB  2CC0               	goto	u30
+  1590     04BC                     u31:
+  1591     04BC  1283               	bcf	3,5	;RP0=0, select bank0
+  1592     04BD  1303               	bcf	3,6	;RP1=0, select bank0
+  1593     04BE  1606               	bsf	6,4	;volatile
+  1594     04BF  2CC3               	goto	u44
+  1595     04C0                     u30:
+  1596     04C0  1283               	bcf	3,5	;RP0=0, select bank0
+  1597     04C1  1303               	bcf	3,6	;RP1=0, select bank0
+  1598     04C2  1206               	bcf	6,4	;volatile
+  1599     04C3                     u44:
+  1600                           
+  1601                           ;KEYPAD.h: 31: RB1=RB2=RB3=1;
+  1602     04C3  1586               	bsf	6,3	;volatile
+  1603     04C4  1986               	btfsc	6,3	;volatile
+  1604     04C5  2CC7               	goto	u51
+  1605     04C6  2CCB               	goto	u50
+  1606     04C7                     u51:
+  1607     04C7  1283               	bcf	3,5	;RP0=0, select bank0
+  1608     04C8  1303               	bcf	3,6	;RP1=0, select bank0
+  1609     04C9  1506               	bsf	6,2	;volatile
+  1610     04CA  2CCE               	goto	u64
+  1611     04CB                     u50:
+  1612     04CB  1283               	bcf	3,5	;RP0=0, select bank0
+  1613     04CC  1303               	bcf	3,6	;RP1=0, select bank0
+  1614     04CD  1106               	bcf	6,2	;volatile
+  1615     04CE                     u64:
+  1616     04CE  1906               	btfsc	6,2	;volatile
+  1617     04CF  2CD1               	goto	u61
+  1618     04D0  2CD5               	goto	u60
+  1619     04D1                     u61:
+  1620     04D1  1283               	bcf	3,5	;RP0=0, select bank0
+  1621     04D2  1303               	bcf	3,6	;RP1=0, select bank0
+  1622     04D3  1486               	bsf	6,1	;volatile
+  1623     04D4  2CD8               	goto	u74
+  1624     04D5                     u60:
+  1625     04D5  1283               	bcf	3,5	;RP0=0, select bank0
+  1626     04D6  1303               	bcf	3,6	;RP1=0, select bank0
+  1627     04D7  1086               	bcf	6,1	;volatile
+  1628     04D8                     u74:
+  1629                           
+  1630                           ;KEYPAD.h: 32: RB0=0;
+  1631     04D8  1006               	bcf	6,0	;volatile
+  1632     04D9                     l741:
+  1633                           
+  1634                           ;KEYPAD.h: 33: if(RB4==RB0) { PORTD = ca[1] ; while(RB4==RB0); }
+  1635     04D9  1806               	btfsc	6,0	;volatile
+  1636     04DA  2CDC               	goto	u81
+  1637     04DB  2CDE               	goto	u80
+  1638     04DC                     u81:
+  1639     04DC  3001               	movlw	1
+  1640     04DD  2CDF               	goto	u82
+  1641     04DE                     u80:
+  1642     04DE  3000               	movlw	0
+  1643     04DF                     u82:
+  1644     04DF  00F0               	movwf	??_row1
+  1645     04E0  1A06               	btfsc	6,4	;volatile
+  1646     04E1  2CE3               	goto	u91
+  1647     04E2  2CE5               	goto	u90
+  1648     04E3                     u91:
+  1649     04E3  3001               	movlw	1
+  1650     04E4  2CE6               	goto	u92
+  1651     04E5                     u90:
+  1652     04E5  3000               	movlw	0
+  1653     04E6                     u92:
+  1654     04E6  0670               	xorwf	??_row1,w
+  1655     04E7  1D03               	skipz
+  1656     04E8  2CEA               	goto	u101
+  1657     04E9  2CEB               	goto	u100
+  1658     04EA                     u101:
+  1659     04EA  2D00               	goto	l747
+  1660     04EB                     u100:
+  1661     04EB                     l743:
+  1662     04EB  0831               	movf	_ca+1,w
+  1663     04EC  0088               	movwf	8	;volatile
+  1664     04ED                     l745:
+  1665     04ED  1806               	btfsc	6,0	;volatile
+  1666     04EE  2CF0               	goto	u111
+  1667     04EF  2CF2               	goto	u110
+  1668     04F0                     u111:
+  1669     04F0  3001               	movlw	1
+  1670     04F1  2CF3               	goto	u112
+  1671     04F2                     u110:
+  1672     04F2  3000               	movlw	0
+  1673     04F3                     u112:
+  1674     04F3  00F0               	movwf	??_row1
+  1675     04F4  1A06               	btfsc	6,4	;volatile
+  1676     04F5  2CF7               	goto	u121
+  1677     04F6  2CF9               	goto	u120
+  1678     04F7                     u121:
+  1679     04F7  3001               	movlw	1
+  1680     04F8  2CFA               	goto	u122
+  1681     04F9                     u120:
+  1682     04F9  3000               	movlw	0
+  1683     04FA                     u122:
+  1684     04FA  0670               	xorwf	??_row1,w
+  1685     04FB  1903               	skipnz
+  1686     04FC  2CFE               	goto	u131
+  1687     04FD  2CFF               	goto	u130
+  1688     04FE                     u131:
+  1689     04FE  2CED               	goto	l745
+  1690     04FF                     u130:
+  1691     04FF  2D74               	goto	l73
+  1692     0500                     l747:
+  1693                           
+  1694                           ;KEYPAD.h: 34: else if(RB5==RB0) { PORTD = ca[2] ; while(RB5==RB0); }
+  1695     0500  1806               	btfsc	6,0	;volatile
+  1696     0501  2D03               	goto	u141
+  1697     0502  2D05               	goto	u140
+  1698     0503                     u141:
+  1699     0503  3001               	movlw	1
+  1700     0504  2D06               	goto	u142
+  1701     0505                     u140:
+  1702     0505  3000               	movlw	0
+  1703     0506                     u142:
+  1704     0506  00F0               	movwf	??_row1
+  1705     0507  1A86               	btfsc	6,5	;volatile
+  1706     0508  2D0A               	goto	u151
+  1707     0509  2D0C               	goto	u150
+  1708     050A                     u151:
+  1709     050A  3001               	movlw	1
+  1710     050B  2D0D               	goto	u152
+  1711     050C                     u150:
+  1712     050C  3000               	movlw	0
+  1713     050D                     u152:
+  1714     050D  0670               	xorwf	??_row1,w
+  1715     050E  1D03               	skipz
+  1716     050F  2D11               	goto	u161
+  1717     0510  2D12               	goto	u160
+  1718     0511                     u161:
+  1719     0511  2D27               	goto	l753
+  1720     0512                     u160:
+  1721     0512                     l749:
+  1722     0512  0832               	movf	_ca+2,w
+  1723     0513  0088               	movwf	8	;volatile
+  1724     0514                     l751:
+  1725     0514  1806               	btfsc	6,0	;volatile
+  1726     0515  2D17               	goto	u171
+  1727     0516  2D19               	goto	u170
+  1728     0517                     u171:
+  1729     0517  3001               	movlw	1
+  1730     0518  2D1A               	goto	u172
+  1731     0519                     u170:
+  1732     0519  3000               	movlw	0
+  1733     051A                     u172:
+  1734     051A  00F0               	movwf	??_row1
+  1735     051B  1A86               	btfsc	6,5	;volatile
+  1736     051C  2D1E               	goto	u181
+  1737     051D  2D20               	goto	u180
+  1738     051E                     u181:
+  1739     051E  3001               	movlw	1
+  1740     051F  2D21               	goto	u182
+  1741     0520                     u180:
+  1742     0520  3000               	movlw	0
+  1743     0521                     u182:
+  1744     0521  0670               	xorwf	??_row1,w
+  1745     0522  1903               	skipnz
+  1746     0523  2D25               	goto	u191
+  1747     0524  2D26               	goto	u190
+  1748     0525                     u191:
+  1749     0525  2D14               	goto	l751
+  1750     0526                     u190:
+  1751     0526  2D74               	goto	l73
+  1752     0527                     l753:
+  1753                           
+  1754                           ;KEYPAD.h: 35: else if(RB6==RB0) { PORTD = ca[3] ; while(RB6==RB0); }
+  1755     0527  1806               	btfsc	6,0	;volatile
+  1756     0528  2D2A               	goto	u201
+  1757     0529  2D2C               	goto	u200
+  1758     052A                     u201:
+  1759     052A  3001               	movlw	1
+  1760     052B  2D2D               	goto	u202
+  1761     052C                     u200:
+  1762     052C  3000               	movlw	0
+  1763     052D                     u202:
+  1764     052D  00F0               	movwf	??_row1
+  1765     052E  1B06               	btfsc	6,6	;volatile
+  1766     052F  2D31               	goto	u211
+  1767     0530  2D33               	goto	u210
+  1768     0531                     u211:
+  1769     0531  3001               	movlw	1
+  1770     0532  2D34               	goto	u212
+  1771     0533                     u210:
+  1772     0533  3000               	movlw	0
+  1773     0534                     u212:
+  1774     0534  0670               	xorwf	??_row1,w
+  1775     0535  1D03               	skipz
+  1776     0536  2D38               	goto	u221
+  1777     0537  2D39               	goto	u220
+  1778     0538                     u221:
+  1779     0538  2D4E               	goto	l759
+  1780     0539                     u220:
+  1781     0539                     l755:
+  1782     0539  0833               	movf	_ca+3,w
+  1783     053A  0088               	movwf	8	;volatile
+  1784     053B                     l757:
+  1785     053B  1806               	btfsc	6,0	;volatile
+  1786     053C  2D3E               	goto	u231
+  1787     053D  2D40               	goto	u230
+  1788     053E                     u231:
+  1789     053E  3001               	movlw	1
+  1790     053F  2D41               	goto	u232
+  1791     0540                     u230:
+  1792     0540  3000               	movlw	0
+  1793     0541                     u232:
+  1794     0541  00F0               	movwf	??_row1
+  1795     0542  1B06               	btfsc	6,6	;volatile
+  1796     0543  2D45               	goto	u241
+  1797     0544  2D47               	goto	u240
+  1798     0545                     u241:
+  1799     0545  3001               	movlw	1
+  1800     0546  2D48               	goto	u242
+  1801     0547                     u240:
+  1802     0547  3000               	movlw	0
+  1803     0548                     u242:
+  1804     0548  0670               	xorwf	??_row1,w
+  1805     0549  1903               	skipnz
+  1806     054A  2D4C               	goto	u251
+  1807     054B  2D4D               	goto	u250
+  1808     054C                     u251:
+  1809     054C  2D3B               	goto	l757
+  1810     054D                     u250:
+  1811     054D  2D74               	goto	l73
+  1812     054E                     l759:
+  1813                           
+  1814                           ;KEYPAD.h: 36: else if(RB7==RB0) { PORTD = ca[10] ; while(RB7==RB0); }
+  1815     054E  1806               	btfsc	6,0	;volatile
+  1816     054F  2D51               	goto	u261
+  1817     0550  2D53               	goto	u260
+  1818     0551                     u261:
+  1819     0551  3001               	movlw	1
+  1820     0552  2D54               	goto	u262
+  1821     0553                     u260:
+  1822     0553  3000               	movlw	0
+  1823     0554                     u262:
+  1824     0554  00F0               	movwf	??_row1
+  1825     0555  1B86               	btfsc	6,7	;volatile
+  1826     0556  2D58               	goto	u271
+  1827     0557  2D5A               	goto	u270
+  1828     0558                     u271:
+  1829     0558  3001               	movlw	1
+  1830     0559  2D5B               	goto	u272
+  1831     055A                     u270:
+  1832     055A  3000               	movlw	0
+  1833     055B                     u272:
+  1834     055B  0670               	xorwf	??_row1,w
+  1835     055C  1D03               	skipz
+  1836     055D  2D5F               	goto	u281
+  1837     055E  2D60               	goto	u280
+  1838     055F                     u281:
+  1839     055F  2D74               	goto	l73
+  1840     0560                     u280:
+  1841     0560                     l761:
+  1842     0560  083A               	movf	_ca+10,w
+  1843     0561  0088               	movwf	8	;volatile
+  1844     0562                     l763:
+  1845     0562  1806               	btfsc	6,0	;volatile
+  1846     0563  2D65               	goto	u291
+  1847     0564  2D67               	goto	u290
+  1848     0565                     u291:
+  1849     0565  3001               	movlw	1
+  1850     0566  2D68               	goto	u292
+  1851     0567                     u290:
+  1852     0567  3000               	movlw	0
+  1853     0568                     u292:
+  1854     0568  00F0               	movwf	??_row1
+  1855     0569  1B86               	btfsc	6,7	;volatile
+  1856     056A  2D6C               	goto	u301
+  1857     056B  2D6E               	goto	u300
+  1858     056C                     u301:
+  1859     056C  3001               	movlw	1
+  1860     056D  2D6F               	goto	u302
+  1861     056E                     u300:
+  1862     056E  3000               	movlw	0
+  1863     056F                     u302:
+  1864     056F  0670               	xorwf	??_row1,w
+  1865     0570  1903               	skipnz
+  1866     0571  2D73               	goto	u311
+  1867     0572  2D74               	goto	u310
+  1868     0573                     u311:
+  1869     0573  2D62               	goto	l763
+  1870     0574                     u310:
+  1871     0574                     l73:
+  1872     0574  0008               	return
+  1873     0575                     __end_of_row1:
+  1874     007E                     btemp	set	126	;btemp
+  1875     007E                     wtemp0	set	126
+  1876                           
+  1877                           	psect	config
+  1878                           
+  1879                           ;Config register CONFIG @ 0x2007
+  1880                           ;	Oscillator Selection bits
+  1881                           ;	FOSC = HS, HS oscillator
+  1882                           ;	Watchdog Timer Enable bit
+  1883                           ;	WDTE = OFF, WDT disabled
+  1884                           ;	Power-up Timer Enable bit
+  1885                           ;	PWRTE = OFF, PWRT disabled
+  1886                           ;	Brown-out Reset Enable bit
+  1887                           ;	BOREN = OFF, BOR disabled
+  1888                           ;	Low-Voltage (Single-Supply) In-Circuit Serial Programming Enable bit
+  1889                           ;	LVP = OFF, RB3 is digital I/O, HV on MCLR must be used for programming
+  1890                           ;	Data EEPROM Memory Code Protection bit
+  1891                           ;	CPD = OFF, Data EEPROM code protection off
+  1892                           ;	Flash Program Memory Write Enable bits
+  1893                           ;	WRT = OFF, Write protection off; all program memory may be written to by EECON control
+  1894                           ;	In-Circuit Debugger Mode bit
+  1895                           ;	DEBUG = 0x1, unprogrammed default
+  1896                           ;	Flash Program Memory Code Protection bit
+  1897                           ;	CP = OFF, Code protection off
+  1898     2007                     	org	8199
+  1899     2007  3F3A               	dw	16186
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        32
+    BSS         0
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMMON           14      1       1
+    BANK0            80      0      32
+    BANK1            80      0       0
+    BANK3            96      0       0
+    BANK2            96      0       0
+
+Pointer List with Targets:
+
+    None.
+
+Critical Paths under _main in COMMON
+
+    _keypad->_row1
+    _keypad->_row2
+    _keypad->_row3
+    _keypad->_row4
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 0     0      0       0
+                             _keypad
+ ---------------------------------------------------------------------------------
+ (1) _keypad                                               0     0      0       0
+                               _row1
+                               _row2
+                               _row3
+                               _row4
+ ---------------------------------------------------------------------------------
+ (2) _row4                                                 1     1      0       0
+                                              0 COMMON     1     1      0
+ ---------------------------------------------------------------------------------
+ (2) _row3                                                 1     1      0       0
+                                              0 COMMON     1     1      0
+ ---------------------------------------------------------------------------------
+ (2) _row2                                                 1     1      0       0
+                                              0 COMMON     1     1      0
+ ---------------------------------------------------------------------------------
+ (2) _row1                                                 1     1      0       0
+                                              0 COMMON     1     1      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 2
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _keypad
+     _row1
+     _row2
+     _row3
+     _row4
+
+ Address spaces:
+Name               Size   Autos  Total    Cost      Usage
+BANK3               60      0       0       9        0.0%
+BITBANK3            60      0       0       8        0.0%
+SFR3                 0      0       0       4        0.0%
+BITSFR3              0      0       0       4        0.0%
+BANK2               60      0       0      11        0.0%
+BITBANK2            60      0       0      10        0.0%
+SFR2                 0      0       0       5        0.0%
+BITSFR2              0      0       0       5        0.0%
+BANK1               50      0       0       7        0.0%
+BITBANK1            50      0       0       6        0.0%
+SFR1                 0      0       0       2        0.0%
+BITSFR1              0      0       0       2        0.0%
+BANK0               50      0      20       5       40.0%
+BITBANK0            50      0       0       4        0.0%
+SFR0                 0      0       0       1        0.0%
+BITSFR0              0      0       0       1        0.0%
+COMMON               E      1       1       1        7.1%
+BITCOMMON            E      0       0       0        0.0%
+CODE                 0      0       0       0        0.0%
+DATA                 0      0      21      12        0.0%
+ABS                  0      0      21       3        0.0%
+NULL                 0      0       0       0        0.0%
+STACK                0      0       0       2        0.0%
+EEDATA             100      0       0       0        0.0%
+
+
+Microchip Technology PIC Macro Assembler V2.45 build 20230818022343 
+Symbol Table                                                                                   Mon Mar 18 12:17:56 2024
+
+                      pc 0002                       l51 0481                       l73 0574  
+                     l95 0647                       u10 04AC                       u11 04A8  
+                     u20 04B6                       u21 04B2                       u30 04C0  
+                     u31 04BC                       u24 04AF                       u50 04CB  
+                     u34 04B9                       u51 04C7                       u60 04D5  
+                     u44 04C3                       u61 04D1                       u80 04DE  
+                     u64 04CE                       u81 04DC                       u90 04E5  
+                     u82 04DF                       u74 04D8                       u91 04E3  
+                     u92 04E6                       _ca 0030                       _cc 0020  
+                     fsr 0004                      l117 071A                      l139 07ED  
+                    l801 06B8                      l811 06F4                      l803 06BA  
+                    l741 04D9                      l813 0706                      l805 06CD  
+                    l821 0764                      l751 0514                      l743 04EB  
+                    l815 0708                      l807 06DF                      l831 07A0  
+                    l823 0766                      l761 0560                      l753 0527  
+                    l745 04ED                      l809 06E1                      l841 07DB  
+                    l833 07B2                      l825 0779                      l817 071B  
+                    l763 0562                      l755 0539                      l747 0500  
+                    l739 04A2                      l771 05C0                      l835 07B4  
+                    l827 078B                      l819 0752                      l851 0477  
+                    l843 0468                      l757 053B                      l749 0512  
+                    l781 060C                      l773 05D3                      l765 0575  
+                    l837 07C7                      l829 078D                      l853 047C  
+                    l845 046C                      l759 054E                      l783 060E  
+                    l775 05E5                      l767 05AC                      l791 0648  
+                    l839 07D9                      l847 046D                      l785 0621  
+                    l777 05E7                      l769 05BE                      l793 067F  
+                    l849 0472                      l787 0633                      l779 05FA  
+                    l795 0691                      l883 0449                      l789 0635  
+                    l797 0693                      l885 044C                      l799 06A6  
+                    _RB0 0030                      _RB1 0031                      _RB2 0032  
+                    _RB3 0033                      _RB4 0034                      _RB5 0035  
+                    _RB6 0036                      _RB7 0037                      u100 04EB  
+                    u101 04EA                      u110 04F2                      u111 04F0  
+                    u200 052C                      u120 04F9                      u112 04F3  
+                    u201 052A                      u121 04F7                      u210 0533  
+                    u202 052D                      u130 04FF                      u122 04FA  
+                    u211 0531                      u131 04FE                      u300 056E  
+                    u220 0539                      u212 0534                      u140 0505  
+                    u301 056C                      u221 0538                      u141 0503  
+                    u310 0574                      u302 056F                      u230 0540  
+                    u150 050C                      u142 0506                      u311 0573  
+                    u231 053E                      u151 050A                      u240 0547  
+                    u232 0541                      u160 0512                      u152 050D  
+                    u400 05B8                      u320 057F                      u241 0545  
+                    u161 0511                      u401 05B6                      u321 057B  
+                    u250 054D                      u242 0548                      u170 0519  
+                    u410 05BE                      u402 05B9                      u330 0589  
+                    u251 054C                      u171 0517                      u411 05BD  
+                    u331 0585                      u260 0553                      u180 0520  
+                    u172 051A                      u500 05F9                      u420 05C5  
+                    u340 0593                      u261 0551                      u181 051E  
+                    u501 05F8                      u421 05C3                      u341 058F  
+                    u270 055A                      u262 0554                      u190 0526  
+                    u182 0521                      u510 05FF                      u430 05CC  
+                    u422 05C6                      u334 0582                      u271 0558  
+                    u191 0525                      u511 05FD                      u431 05CA  
+                    u280 0560                      u272 055B                      u600 063A  
+                    u520 0606                      u512 0600                      u440 05D2  
+                    u432 05CD                      u360 059E                      u344 058C  
+                    u281 055F                      u601 0638                      u521 0604  
+                    u441 05D1                      u361 059A                      u290 0567  
+                    u610 0641                      u602 063B                      u530 060C  
+                    u522 0607                      u450 05D8                      u370 05A8  
+                    u354 0596                      u291 0565                      u611 063F  
+                    u531 060B                      u451 05D6                      u371 05A4  
+                    u292 0568                      u620 0647                      u612 0642  
+                    u540 0613                      u460 05DF                      u452 05D9  
+                    u700 0684                      u621 0646                      u541 0611  
+                    u461 05DD                      u701 0682                      u550 061A  
+                    u542 0614                      u470 05E5                      u462 05E0  
+                    u390 05B1                      u374 05A1                      u710 068B  
+                    u702 0685                      u630 0652                      u551 0618  
+                    u471 05E4                      u391 05AF                      u711 0689  
+                    u631 064E                      u560 0620                      u552 061B  
+                    u480 05EC                      u392 05B2                      u384 05AB  
+                    u800 06C6                      u720 0691                      u712 068C  
+                    u640 065C                      u561 061F                      u481 05EA  
+                    u801 06C4                      u721 0690                      u641 0658  
+                    u570 0626                      u490 05F3                      u482 05ED  
+                    u810 06CC                      u802 06C7                      u730 0698  
+                    u650 0666                      u571 0624                      u491 05F1  
+                    u811 06CB                      u731 0696                      u651 0662  
+                    u580 062D                      u572 0627                      u492 05F4  
+                    u900 0706                      u820 06D2                      u740 069F  
+                    u732 0699                      u644 0655                      u581 062B  
+                    u901 0705                      u821 06D0                      u741 069D  
+                    u590 0633                      u582 062E                      u910 070D  
+                    u830 06D9                      u822 06D3                      u750 06A5  
+                    u742 06A0                      u670 0671                      u654 065F  
+                    u591 0632                      u911 070B                      u831 06D7  
+                    u751 06A4                      u671 066D                      u920 0714  
+                    u912 070E                      u840 06DF                      u832 06DA  
+                    u760 06AB                      u680 067B                      u664 0669  
+                    u921 0712                      u841 06DE                      u761 06A9  
+                    u681 0677                      u930 071A                      u922 0715  
+                    u850 06E6                      u770 06B2                      u762 06AC  
+                    u931 0719                      u851 06E4                      u771 06B0  
+                    u860 06ED                      u852 06E7                      u780 06B8  
+                    u772 06B3                      u684 0674                      u940 0725  
+                    u861 06EB                      u781 06B7                      u941 0721  
+                    u870 06F3                      u862 06EE                      u790 06BF  
+                    u694 067E                      u950 072F                      u871 06F2  
+                    u791 06BD                      u951 072B                      u880 06F9  
+                    u792 06C0                      u960 0739                      u881 06F7  
+                    u961 0735                      u890 0700                      u882 06FA  
+                    u954 0728                      u891 06FE                      u892 0701  
+                    u980 0744                      u964 0732                      u981 0740  
+                    u990 074E                      u974 073C                      u991 074A  
+                    u994 0747                      indf 0000                     u1010 0757  
+                   u1011 0755                     u1100 0792                     u1020 075E  
+                   u1012 0758                     u1004 0751                     u1101 0790  
+                   u1021 075C                     u1110 0799                     u1102 0793  
+                   u1030 0764                     u1022 075F                     u1111 0797  
+                   u1031 0763                     u1200 07D3                     u1120 079F  
+                   u1112 079A                     u1040 076B                     u1201 07D1  
+                   u1121 079E                     u1041 0769                     u1210 07D9  
+                   u1202 07D4                     u1130 07A5                     u1050 0772  
+                   u1042 076C                     u1211 07D8                     u1131 07A3  
+                   u1051 0770                     u1220 07E0                     u1140 07AC  
+                   u1132 07A6                     u1060 0778                     u1052 0773  
+                   u1221 07DE                     u1141 07AA                     u1061 0777  
+                   u1230 07E7                     u1222 07E1                     u1150 07B2  
+                   u1142 07AD                     u1070 077E                     u1231 07E5  
+                   u1151 07B1                     u1071 077C                     u1240 07ED  
+                   u1232 07E8                     u1160 07B9                     u1080 0785  
+                   u1072 077F                     u1241 07EC                     u1161 07B7  
+                   u1081 0783                     u1170 07C0                     u1162 07BA  
+                   u1090 078B                     u1082 0786                     u1171 07BE  
+                   u1091 078A                     u1180 07C6                     u1172 07C1  
+                   u1181 07C5                     u1190 07CC                     u1191 07CA  
+                   u1192 07CD                     _main 0449                     _row1 04A2  
+                   _row2 0575                     _row3 0648                     _row4 071B  
+                   btemp 007E                     start 0000                    ?_main 0070  
+                  ?_row1 0070                    ?_row2 0070                    ?_row3 0070  
+                  ?_row4 0070                    _PORTD 0008                    _TRISB 0086  
+                  _TRISD 0088                    pclath 000A                    status 0003  
+                  wtemp0 007E          __initialization 07EE             __end_of_main 0455  
+           __end_of_row1 0575             __end_of_row2 0648             __end_of_row3 071B  
+           __end_of_row4 07EE                   ??_main 0071                   ??_row1 0070  
+                 ??_row2 0070                   ??_row3 0070                   ??_row4 0070  
+                 _keypad 0468  __end_of__initialization 07FC           __pcstackCOMMON 0070  
+           __pidataBANK0 0482               __pmaintext 0449                  ?_keypad 0070  
+                __ptext1 0468                  __ptext2 071B                  __ptext3 0648  
+                __ptext4 0575                  __ptext5 04A2     end_of_initialization 07FC  
+         __end_of_keypad 0482      start_initialization 07EE               init_fetch0 0455  
+            __pdataBANK0 0020                 ??_keypad 0071                ___latbits 0002  
+               init_ram0 0459               _OPTION_REG 0081  

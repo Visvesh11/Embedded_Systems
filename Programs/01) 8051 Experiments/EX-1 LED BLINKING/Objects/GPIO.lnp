@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\LED.obj" 
+TO ".\Objects\GPIO" 
+PRINT(".\Listings\GPIO.m51") RAMSIZE(256) 
